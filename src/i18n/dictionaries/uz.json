@@ -202,5 +202,12 @@
   },
   "fuel": { "benzin": "benzin", "metan": "metan", "propan": "propan", "dizel": "dizel", "elektr": "elektr" },
   "units": { "sum": "so'm", "now": "hozirgacha" },
+  "pwa": {
+    "offline": "Internet yo'q. Ulanish tiklanishi bilan so'rovlar avtomatik qayta yuboriladi.",
+    "install": "Mosqism'ni telefon ekraniga qo'shing — ilova kabi tez ochiladi.",
+    "installButton": "O'rnatish",
+    "installIos": "Ulashish tugmasini bosing, keyin \"Ekranga qo'shish\" (На экран «Домой»).",
+    "dismiss": "Yopish"
+  },
   "demo": "Demo ma'lumotlar: qism raqamlari va narxlar namoyish uchun."
 }
