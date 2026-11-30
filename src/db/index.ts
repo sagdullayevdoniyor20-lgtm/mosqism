@@ -1,21 +1,14 @@
 import "server-only";
-import type { PGlite } from "@electric-sql/pglite";
-import { drizzle } from "drizzle-orm/pglite";
-import { createPglite } from "./client";
+import { Pool } from "pg";
+import { drizzle } from "drizzle-orm/node-postgres";
 import * as schema from "./schema";
 
-// Lokal ishlab chiqish: PGlite (Postgres, o'rnatishsiz, fayl .data/pglite da).
-// Production'da Neon'ga o'tiladi (DATABASE_URL) — 5-bosqichda.
-const globalForDb = globalThis as unknown as { pglite?: PGlite };
-const client = globalForDb.pglite ?? createPglite();
-if (process.env.NODE_ENV !== "production" && !globalForDb.pglite) {
-  globalForDb.pglite = client;
-  // Jarayon to'xtaganda bazani to'g'ri yopish — aks holda PGlite papkasi buzilishi mumkin
-  // (unda: npm run db:reset).
-  const close = () => void client.close().finally(() => process.exit(0));
-  process.once("SIGINT", close);
-  process.once("SIGTERM", close);
-}
+// DATABASE_URL: lokalda `npm run db:server` (PGlite), production'da Neon.
+const globalForDb = globalThis as unknown as { pgPool?: Pool };
+const pool =
+  globalForDb.pgPool ??
+  new Pool({ connectionString: process.env.DATABASE_URL, max: Number(process.env.DB_POOL_MAX ?? 5) });
+if (process.env.NODE_ENV !== "production") globalForDb.pgPool = pool;
 
-export const db = drizzle(client, { schema });
+export const db = drizzle(pool, { schema });
 export { schema };

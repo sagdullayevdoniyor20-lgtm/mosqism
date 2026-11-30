@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { db, schema as s } from "@/db";
 
 const pc = alias(s.categories, "pc");
@@ -75,6 +75,7 @@ export async function getModification(id: number) {
 export async function getFittingParts(modificationId: number) {
   "use cache";
   cacheLife("minutes");
+  cacheTag("offers");
   const parent = sql<string>`coalesce(${pc.slug}, ${s.categories.slug})`;
   return db
     .select({
@@ -161,6 +162,7 @@ export async function getPartFitments(partId: number) {
 export async function getOffers(partId: number) {
   "use cache";
   cacheLife("minutes");
+  cacheTag("offers");
   const isTop = sql<boolean>`exists (select 1 from ${s.promotions} where ${s.promotions.offerId} = ${s.offers.id} and now() between ${s.promotions.startsAt} and ${s.promotions.endsAt})`;
   return db
     .select({
@@ -186,6 +188,7 @@ export async function getOffers(partId: number) {
 export async function getAnalogs(partId: number) {
   "use cache";
   cacheLife("minutes");
+  cacheTag("offers");
   return db
     .select({
       id: s.parts.id,
@@ -211,6 +214,7 @@ export async function getFitMap(partIds: number[], modificationId: number) {
 async function getFitList(partIds: number[], modificationId: number): Promise<[number, boolean][]> {
   "use cache";
   cacheLife("minutes");
+  cacheTag("offers");
   if (partIds.length === 0) return [];
   const rows = await db
     .select({ partId: s.partFitments.partId, verified: s.partFitments.verified })
@@ -241,6 +245,7 @@ export function normalizeQuery(q: string) {
 export async function searchParts(rawQuery: string) {
   "use cache";
   cacheLife("minutes");
+  cacheTag("offers");
   const q = normalizeQuery(rawQuery);
   if (q.length < 2) return [];
   const score = sql<number>`greatest(
@@ -274,3 +279,38 @@ export async function searchParts(rawQuery: string) {
 }
 
 export type SearchHit = Awaited<ReturnType<typeof searchParts>>[number];
+
+// ── Savat ────────────────────────────────────────────────
+
+/** Savatdagi takliflar (qism, sotuvchi bilan). */
+export async function getCartOffers(offerIds: number[]) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("offers");
+  if (offerIds.length === 0) return [];
+  return db
+    .select({
+      offerId: s.offers.id,
+      price: s.offers.price,
+      stock: s.offers.stock,
+      active: s.offers.active,
+      condition: s.offers.condition,
+      partId: s.parts.id,
+      nameUz: s.parts.nameUz,
+      nameRu: s.parts.nameRu,
+      partNumber: s.parts.partNumber,
+      brand: s.brands.name,
+      sellerId: s.sellers.id,
+      seller: s.sellers.shopName,
+      address: s.sellers.address,
+      delivers: s.sellers.delivers,
+    })
+    .from(s.offers)
+    .innerJoin(s.parts, eq(s.offers.partId, s.parts.id))
+    .innerJoin(s.brands, eq(s.parts.brandId, s.brands.id))
+    .innerJoin(s.sellers, eq(s.offers.sellerId, s.sellers.id))
+    .where(inArray(s.offers.id, offerIds))
+    .orderBy(asc(s.sellers.id), asc(s.offers.id));
+}
+
+export type CartOffer = Awaited<ReturnType<typeof getCartOffers>>[number];

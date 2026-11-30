@@ -8,6 +8,7 @@ import { getAnalogs, getModification, getOffers, getPart, getPartFitments } from
 import { getGarageModId } from "@/lib/garage";
 import { carLabel, fmtPrice } from "@/lib/format";
 import { Price } from "@/components/part-card";
+import { AddToCart } from "@/components/add-to-cart";
 import { cn } from "@/lib/utils";
 
 type Props = PageProps<"/[lang]/qism/[id]">;
@@ -108,9 +109,12 @@ async function PartView({ params }: { params: Props["params"] }) {
                       </span>
                     </p>
                   </div>
-                  <p className={cn("text-xl font-bold", o.stock === 0 && "text-muted-foreground line-through")}>
-                    {fmtPrice(o.price)} {t.units.sum}
-                  </p>
+                  <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:gap-2">
+                    <p className={cn("text-xl font-bold", o.stock === 0 && "text-muted-foreground line-through")}>
+                      {fmtPrice(o.price)} {t.units.sum}
+                    </p>
+                    <AddToCart offerId={o.id} disabled={o.stock === 0} lang={lang} labels={t.cart} />
+                  </div>
                 </li>
               ))}
             </ul>

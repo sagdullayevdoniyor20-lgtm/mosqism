@@ -3,11 +3,13 @@
  * katalog ma'lumoti EMAS. Moslik va narxlar namoyish uchun.
  * Ishga tushirish: npm run db:reset
  */
-import { createPglite } from "./client";
-import { drizzle } from "drizzle-orm/pglite";
+import { existsSync } from "node:fs";
+import { Pool } from "pg";
+import { drizzle } from "drizzle-orm/node-postgres";
 import * as s from "./schema";
 
-const client = createPglite();
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+const client = new Pool({ connectionString: process.env.DATABASE_URL, max: 1 });
 const db = drizzle(client, { schema: s });
 
 type Fuel = (typeof s.fuelEnum.enumValues)[number];
@@ -102,7 +104,7 @@ const round = (n: number) => Math.round(n / 1000) * 1000;
 
 async function main() {
   for (const t of ["part_requests","order_status_log","order_items","orders","import_rows","promotions","offers","sellers","user_garage","users","part_crossrefs","part_fitments","parts","brands","categories","modifications","generations","models","makes"]) {
-    await client.exec(`TRUNCATE TABLE "${t}" RESTART IDENTITY CASCADE;`);
+    await client.query(`TRUNCATE TABLE "${t}" RESTART IDENTITY CASCADE;`);
   }
 
   const [chevy] = await db.insert(s.makes).values({ name: "Chevrolet", slug: "chevrolet" }).returning();
@@ -185,7 +187,7 @@ async function main() {
   await db.insert(s.promotions).values({ offerId: firstOffer.id, type: "top", startsAt: now, endsAt: new Date(now.getTime() + 7 * 864e5) });
 
   console.log(`✓ Seed: ${VEHICLES.length} model, ${partCount} qism, ${offerCount} taklif, ${sellerRows.length} sotuvchi`);
-  await client.close();
+  await client.end();
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
