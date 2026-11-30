@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "title": "Mosqism — mashinangizga mos ehtiyot qismlar",
+    "description": "Mashinangizni tanlang va faqat unga mos keladigan ehtiyot qismlarni ko'ring. Original va analoglar, bir nechta do'kon narxlari."
+  },
+  "header": { "search": "Qism nomi yoki raqami", "lang": "Русский" },
+  "hero": {
+    "title": "Mashinangizga mos. Aniq.",
+    "subtitle": "Mashinangizni tanlang — faqat unga to'g'ri keladigan qismlarni ko'rsatamiz. Original va analoglar, bir nechta do'kon narxlari bir joyda."
+  },
+  "picker": {
+    "title": "Mashinangizni tanlang",
+    "model": "Model",
+    "modification": "Dvigatel va uzatma",
+    "choose": "Tanlang",
+    "show": "Mos qismlarni ko'rsatish",
+    "change": "O'zgartirish"
+  },
+  "results": {
+    "for": "uchun mos qismlar",
+    "count": "ta qism",
+    "from": "dan",
+    "sellers": "ta sotuvchi",
+    "fits": "Mos keladi",
+    "verified": "tasdiqlangan",
+    "sellerInfo": "sotuvchi ma'lumoti",
+    "original": "Original",
+    "analog": "Analog",
+    "noOffers": "Hozircha sotuvda yo'q",
+    "empty": "Bu mashina uchun hali qismlar qo'shilmagan."
+  },
+  "fuel": { "benzin": "benzin", "metan": "metan", "propan": "propan", "dizel": "dizel", "elektr": "elektr" },
+  "units": { "sum": "so'm", "now": "hozirgacha" },
+  "demo": "Demo ma'lumotlar: qism raqamlari va narxlar namoyish uchun."
+}

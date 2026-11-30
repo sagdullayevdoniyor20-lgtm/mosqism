@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Mosqism">
+  <circle cx="24" cy="24" r="17" fill="none" stroke="#F97316" stroke-width="8" stroke-dasharray="6.676 6.676"/>
+  <circle cx="24" cy="24" r="14" fill="#F97316"/>
+  <path d="M17 24.5l5 5 9-10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

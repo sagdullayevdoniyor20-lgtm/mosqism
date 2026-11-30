@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosqism — brend qo'llanma</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{--o5:#F97316;--o6:#EA580C;--o4:#FB923C;--o50:#FFF7ED;--g9:#111827;--g8:#1F2937;--g6:#4B5563;--g2:#E5E7EB;--g1:#F3F4F6;--ok:#16A34A;--okbg:#DCFCE7;--warn:#CA8A04;--warnbg:#FEF9C3;--err:#DC2626;--errbg:#FEE2E2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Manrope,Inter,"Segoe UI",Arial,sans-serif;color:var(--g8);background:#fff;line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-size:32px;margin:0 0 4px}
+  h2{font-size:20px;margin:48px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--g2)}
+  .muted{color:var(--g6)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .tile{border:1px solid var(--g2);border-radius:14px;padding:28px;display:flex;align-items:center;justify-content:center;min-height:140px}
+  .tile.dark{background:var(--g8);border-color:var(--g8)}
+  .tile.orange{background:var(--o50)}
+  .cap{font-size:13px;color:var(--g6);margin-top:8px}
+  .sw{border-radius:12px;overflow:hidden;border:1px solid var(--g2)}
+  .sw div:first-child{height:84px}
+  .sw div:last-child{padding:10px 12px;font-size:13px}
+  .sw b{display:block;font-size:14px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .btn{border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+  .card{border:1px solid var(--g2);border-radius:14px;padding:16px;max-width:300px}
+  .hdr{display:flex;align-items:center;gap:16px;border:1px solid var(--g2);border-radius:14px;padding:12px 16px;flex-wrap:wrap}
+  .hdr input{flex:1;min-width:180px;border:1px solid var(--g2);border-radius:10px;padding:10px 12px;font:inherit}
+  .car{display:inline-flex;align-items:center;gap:8px;background:var(--o50);color:var(--o6);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px}
+  ul{padding-left:20px} li{margin:4px 0}
+  code{background:var(--g1);padding:1px 6px;border-radius:6px;font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+
+<img src="logo.svg" alt="Mosqism" height="56">
+<h1 style="margin-top:20px">Brend qo'llanma</h1>
+<p class="muted">Mosqism — mashinangizga mos keladigan ehtiyot qismlar marketpleysi.<br>Shior: <b>"Mashinangizga mos. Aniq."</b></p>
+
+<h2>Logo</h2>
+<div class="grid">
+  <div><div class="tile"><img src="logo.svg" alt="Asosiy logo" height="56"></div><div class="cap">Asosiy — <code>logo.svg</code></div></div>
+  <div><div class="tile dark"><img src="logo-dark.svg" alt="Qorong'i fon uchun" height="56"></div><div class="cap">Qorong'i fon — <code>logo-dark.svg</code></div></div>
+  <div><div class="tile orange"><img src="logo-mark.svg" alt="Belgi" height="72"></div><div class="cap">Belgi — <code>logo-mark.svg</code></div></div>
+  <div><div class="tile"><img src="favicon.svg" alt="Favicon" height="64"></div><div class="cap">Favicon / ilova ikonkasi — <code>favicon.svg</code></div></div>
+</div>
+<p class="muted" style="margin-top:16px">Belgi ma'nosi: <b>shesterna</b> (avto qism) + <b>belgi ✓</b> ("mos keladi"). Logo atrofida kamida belgi balandligining yarmicha bo'sh joy qoldiring. Logoni cho'zmang, rangini o'zgartirmang, soya qo'shmang.</p>
+
+<h2>Ranglar</h2>
+<div class="grid">
+  <div class="sw"><div style="background:#F97316"></div><div><b>Mos oranj</b>#F97316 — asosiy, tugmalar</div></div>
+  <div class="sw"><div style="background:#EA580C"></div><div><b>Oranj 600</b>#EA580C — hover, havolalar</div></div>
+  <div class="sw"><div style="background:#FFF7ED"></div><div><b>Oranj 50</b>#FFF7ED — yengil fon</div></div>
+  <div class="sw"><div style="background:#1F2937"></div><div><b>Grafit</b>#1F2937 — matn, sarlavha</div></div>
+  <div class="sw"><div style="background:#4B5563"></div><div><b>Grafit 600</b>#4B5563 — ikkinchi darajali matn</div></div>
+  <div class="sw"><div style="background:#F3F4F6"></div><div><b>Kulrang 100</b>#F3F4F6 — kartochka foni</div></div>
+  <div class="sw"><div style="background:#16A34A"></div><div><b>Mos keladi</b>#16A34A — moslik belgisi</div></div>
+  <div class="sw"><div style="background:#DC2626"></div><div><b>Mos kelmaydi</b>#DC2626 — xato, ogohlantirish</div></div>
+</div>
+<p class="muted" style="margin-top:16px">Qoida: oranj — <b>harakat</b> (tugma, tanlangan holat). Yashil — <b>faqat moslik</b> uchun. Bu ikkalasini aralashtirmang.</p>
+
+<h2>Shrift</h2>
+<p><b>Manrope</b> (Google Fonts, lotin + kirill). Sarlavhalar 700, matn 400–500. Zaxira: Inter, Segoe UI.</p>
+<p style="font-size:32px;font-weight:700;margin:8px 0">Old tormoz kolodkasi</p>
+<p style="font-size:16px;margin:0" class="muted">Chevrolet Cobalt 2013–2023 · 1.5 benzin · OEM 96549788</p>
+
+<h2>Ilovada qo'llanishi</h2>
+<div class="hdr">
+  <img src="logo.svg" alt="Mosqism" height="40">
+  <input placeholder="Qism nomi yoki OEM raqam">
+  <span class="car">🚗 Cobalt 2019 · 1.5 AT</span>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;align-items:flex-start">
+  <div class="card">
+    <div style="height:120px;background:var(--g1);border-radius:10px;margin-bottom:12px"></div>
+    <span class="badge" style="background:var(--okbg);color:var(--ok)">✓ Cobalt 2019 ga mos</span>
+    <p style="margin:10px 0 2px;font-weight:600">Old tormoz kolodkasi</p>
+    <p class="muted" style="margin:0 0 10px;font-size:13px">GM original · 6 ta sotuvchi</p>
+    <p style="margin:0 0 12px;font-size:20px;font-weight:700">185 000 so'm<span class="muted" style="font-size:13px;font-weight:400"> dan</span></p>
+    <button class="btn" style="background:var(--o5);color:#fff;width:100%">Savatga</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <span class="badge" style="background:var(--okbg);color:var(--ok)">✓ Mos keladi · tasdiqlangan</span>
+    <span class="badge" style="background:var(--warnbg);color:var(--warn)">? Sotuvchi ma'lumoti</span>
+    <span class="badge" style="background:var(--errbg);color:var(--err)">✕ Mashinangizga mos emas</span>
+    <button class="btn" style="background:var(--o5);color:#fff">Asosiy tugma</button>
+    <button class="btn" style="background:#fff;color:var(--g8);border:1px solid var(--g2)">Ikkinchi tugma</button>
+  </div>
+</div>
+
+<h2>Ovoz va uslub</h2>
+<ul>
+  <li>Sodda, ishonchli, ustacha: "Bu qism mashinangizga mos" — "Mahsulot moslik talablariga javob beradi" emas.</li>
+  <li>Asosiy til — o'zbek (lotin), ikkinchi — rus.</li>
+  <li>Har doim mashinani eslatish: "Cobalt 2019 uchun 124 ta qism".</li>
+</ul>
+
+</div></body></html>
