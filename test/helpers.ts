@@ -2,6 +2,12 @@ import { expect } from "vitest";
 import { eq } from "drizzle-orm";
 
 export const cookieJar = new Map<string, string>();
+export const afterQueue: (() => unknown)[] = [];
+
+/** after() bilan rejalashtirilgan ishlarni bajarish (xabarnomalar). */
+export async function runAfter() {
+  while (afterQueue.length) await afterQueue.shift()!();
+}
 
 export class RedirectError extends Error {
   constructor(public url: string) {

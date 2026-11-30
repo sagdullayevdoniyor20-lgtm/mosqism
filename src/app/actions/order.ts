@@ -3,10 +3,12 @@
 import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
+import { after } from "next/server";
 import { db, schema as s } from "@/db";
 import { readCart, writeCart } from "@/lib/cart";
 import { getSessionUserId } from "@/lib/session";
 import { getGarageModId } from "@/lib/garage";
+import { notifyNewOrder, notifyOrderCancelledByBuyer } from "@/lib/notify";
 
 export type CheckoutState = { error?: CheckoutError; fields?: Record<string, string> } | null;
 export type CheckoutError =
@@ -96,6 +98,7 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
   }
 
   await writeCart({});
+  after(() => notifyNewOrder(orderId));
   updateTag("offers");
   updateTag(`orders-${userId}`);
   updateTag(`user-${userId}`);
@@ -146,6 +149,7 @@ export async function cancelOrder(formData: FormData) {
         .where(eq(s.orders.id, order.id));
       await tx.insert(s.orderStatusLog).values({ orderId: order.id, status: "bekor", byUserId: order.userId });
     });
+    after(() => notifyOrderCancelledByBuyer(order.id));
     updateTag("offers");
     updateTag(`orders-${order.userId}`);
   }

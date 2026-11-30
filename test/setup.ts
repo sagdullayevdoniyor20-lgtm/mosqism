@@ -5,7 +5,7 @@
  * - next/navigation: redirect() → RedirectError (test uni ushlaydi)
  */
 import { vi } from "vitest";
-import { cookieJar, RedirectError } from "./helpers";
+import { afterQueue, cookieJar, RedirectError } from "./helpers";
 
 vi.mock("next/cache", () => ({
   cacheLife: () => {},
@@ -15,7 +15,8 @@ vi.mock("next/cache", () => ({
   revalidatePath: () => {},
 }));
 
-vi.mock("next/server", () => ({ connection: async () => {} }));
+// after(): callback navbatga qo'yiladi, test runAfter() bilan ishga tushiradi
+vi.mock("next/server", () => ({ connection: async () => {}, after: (fn: () => unknown) => void afterQueue.push(fn) }));
 
 vi.mock("next/headers", () => ({
   cookies: async () => ({

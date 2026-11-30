@@ -14,7 +14,8 @@
     "db:server": "tsx scripts/db-server.mts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "bot:setup": "tsx scripts/bot-setup.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
