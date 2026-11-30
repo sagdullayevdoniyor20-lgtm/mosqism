@@ -1,14 +1,17 @@
 import { Suspense } from "react";
-import { cookies } from "next/headers";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CircleCheck, CircleHelp, Store } from "lucide-react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/i18n";
 import { getFittingParts, getModification, getVehicleTree, type FittingPart } from "@/lib/queries";
+import { getGarageModId } from "@/lib/garage";
+import { carLabel } from "@/lib/format";
 import { VehiclePicker } from "@/components/vehicle-picker";
+import { PartCard } from "@/components/part-card";
+import { cn } from "@/lib/utils";
 
-const fmt = (n: number) => new Intl.NumberFormat("uz-UZ").format(n).replace(/,/g, " ");
+type Props = PageProps<"/[lang]">;
 
-export default async function Home({ params, searchParams }: PageProps<"/[lang]">) {
+export default async function Home({ params, searchParams }: Props) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
@@ -35,19 +38,10 @@ function PickerSkeleton() {
 }
 
 /** Dinamik qism: ?mod= yoki "garage" cookie'dan tanlangan mashina */
-async function Garage({
-  lang,
-  t,
-  searchParams,
-}: {
-  lang: Locale;
-  t: Dictionary;
-  searchParams: PageProps<"/[lang]">["searchParams"];
-}) {
+async function Garage({ lang, t, searchParams }: { lang: Locale; t: Dictionary; searchParams: Props["searchParams"] }) {
   const sp = await searchParams;
-  const fromQuery = Number(typeof sp.mod === "string" ? sp.mod : NaN);
-  const fromCookie = Number((await cookies()).get("garage")?.value ?? NaN);
-  const modId = Number.isInteger(fromQuery) ? fromQuery : Number.isInteger(fromCookie) ? fromCookie : null;
+  const modId = await getGarageModId(sp.mod);
+  const cat = typeof sp.cat === "string" ? sp.cat : null;
 
   const [vehicles, mod] = await Promise.all([
     getVehicleTree(t.fuel, t.units.now),
@@ -69,7 +63,7 @@ async function Garage({
       </div>
       {mod && (
         <div className="bg-background">
-          <Results lang={lang} t={t} mod={mod} parts={parts} />
+          <Results lang={lang} t={t} mod={mod} parts={parts} cat={cat} />
         </div>
       )}
     </>
@@ -81,77 +75,65 @@ function Results({
   t,
   mod,
   parts,
+  cat,
 }: {
   lang: Locale;
   t: Dictionary;
   mod: NonNullable<Awaited<ReturnType<typeof getModification>>>;
   parts: FittingPart[];
+  cat: string | null;
 }) {
-  const car = `${mod.make} ${mod.model} ${mod.from}–${mod.to ?? t.units.now} · ${mod.engine} ${mod.tr}`;
-  const groups = Map.groupBy(parts, (p) => (lang === "ru" ? p.catRu : p.catUz));
+  // Yuqori darajali kategoriyalar (Tormoz, Dvigatel, ...) va ulardagi qismlar soni
+  const tops = new Map<string, number>();
+  for (const p of parts) tops.set(p.parentSlug, (tops.get(p.parentSlug) ?? 0) + 1);
+  const topName = (slug: string) => {
+    const p = parts.find((x) => x.parentSlug === slug)!;
+    return (lang === "ru" ? p.parentRu : p.parentUz) ?? slug;
+  };
+
+  const shown = cat && tops.has(cat) ? parts.filter((p) => p.parentSlug === cat) : parts;
+  const groups = Map.groupBy(shown, (p) => (lang === "ru" ? p.catRu : p.catUz));
+  const href = (c: string | null) => `/${lang}?mod=${mod.id}${c ? `&cat=${c}` : ""}`;
+  const chip = (active: boolean) =>
+    cn(
+      "shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
+      active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary hover:text-primary",
+    );
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
       <h2 className="text-xl font-bold sm:text-2xl">
-        {car} <span className="font-normal text-muted-foreground">{t.results.for}</span>
+        {carLabel(mod, t.units.now)} <span className="font-normal text-muted-foreground">{t.results.for}</span>
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {parts.length} {t.results.count}
       </p>
 
-      {parts.length === 0 && <p className="mt-8 text-muted-foreground">{t.results.empty}</p>}
+      {parts.length === 0 ? (
+        <p className="mt-8 text-muted-foreground">{t.results.empty}</p>
+      ) : (
+        <nav className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1" aria-label={t.part.category}>
+          <Link href={href(null)} scroll={false} className={chip(!cat || !tops.has(cat))}>
+            {t.results.all} · {parts.length}
+          </Link>
+          {[...tops].map(([slug, n]) => (
+            <Link key={slug} href={href(slug)} scroll={false} className={chip(cat === slug)}>
+              {topName(slug)} · {n}
+            </Link>
+          ))}
+        </nav>
+      )}
 
-      {[...groups].map(([cat, items]) => (
-        <div key={cat} className="mt-8">
-          <h3 className="mb-3 text-lg font-semibold">{cat}</h3>
+      {[...groups].map(([name, items]) => (
+        <div key={name} className="mt-8">
+          <h3 className="mb-3 text-lg font-semibold">{name}</h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((p) => (
-              <PartCard key={p.id} p={p} lang={lang} t={t} />
+              <PartCard key={p.id} lang={lang} t={t} part={p} fit={p.verified ? "verified" : "unverified"} />
             ))}
           </div>
         </div>
       ))}
     </section>
-  );
-}
-
-function PartCard({ p, lang, t }: { p: FittingPart; lang: Locale; t: Dictionary }) {
-  return (
-    <article className="flex flex-col rounded-xl border bg-card p-4 transition hover:border-primary/50 hover:shadow-sm">
-      <div className="flex flex-wrap items-center gap-2">
-        {p.verified ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-semibold text-success">
-            <CircleCheck className="size-3.5" aria-hidden /> {t.results.fits} · {t.results.verified}
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
-            <CircleHelp className="size-3.5" aria-hidden /> {t.results.fits} · {t.results.sellerInfo}
-          </span>
-        )}
-        <span className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground">
-          {p.isOem ? t.results.original : t.results.analog}
-        </span>
-      </div>
-      <p className="mt-3 font-semibold leading-snug">{lang === "ru" ? p.nameRu : p.nameUz}</p>
-      <p className="mt-0.5 text-sm text-muted-foreground">
-        {p.brand} · <span className="font-mono text-xs">{p.partNumber}</span>
-      </p>
-      <div className="mt-auto flex items-end justify-between pt-4">
-        {p.minPrice ? (
-          <p className="text-lg font-bold">
-            {lang === "ru" && <span className="mr-1 text-xs font-normal text-muted-foreground">{t.results.from}</span>}
-            {fmt(p.minPrice)} {t.units.sum}
-            {lang === "uz" && <span className="ml-1 text-xs font-normal text-muted-foreground">{t.results.from}</span>}
-          </p>
-        ) : (
-          <p className="text-sm text-muted-foreground">{t.results.noOffers}</p>
-        )}
-        {p.sellers > 0 && (
-          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-            <Store className="size-3.5" aria-hidden /> {p.sellers} {t.results.sellers}
-          </span>
-        )}
-      </div>
-    </article>
   );
 }

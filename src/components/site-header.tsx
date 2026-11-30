@@ -9,19 +9,24 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
     <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
         <Link href={`/${lang}`} className="shrink-0" aria-label="Mosqism">
-          <Image src="/logo.svg" alt="Mosqism" width={150} height={38} priority />
+          <Image src="/logo.svg" alt="Mosqism" width={150} height={38} priority className="hidden sm:block" />
+          <Image src="/logo-mark.svg" alt="Mosqism" width={36} height={36} priority className="sm:hidden" />
         </Link>
-        <label className="relative hidden flex-1 sm:block">
+        <form action={`/${lang}/qidiruv`} role="search" className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
           <input
             type="search"
+            name="q"
+            minLength={2}
+            maxLength={80}
+            aria-label={t.header.search}
             placeholder={t.header.search}
             className="h-10 w-full rounded-lg border bg-muted/40 pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
-        </label>
+        </form>
         <Link
           href={`/${other}`}
-          className="ml-auto shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground sm:ml-0"
+          className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground sm:ml-0"
         >
           {t.header.lang}
         </Link>

@@ -27,6 +27,18 @@ npm run dev        # http://localhost:3000
 | `npm run db:reset` | bazani o'chirib, qaytadan yaratish |
 
 > PGlite bazasini bir vaqtda faqat bitta jarayon ochadi: seed yoki migratsiyadan oldin dev serverni to'xtating.
+> Server keskin o'chirilsa (Ctrl+C emas, jarayonni "o'ldirish"), papka buzilishi mumkin —
+> belgisi: `PGlite failed to initialize properly`. Yechim: `npm run db:reset`.
+
+## Sahifalar
+
+| Yo'l | Nima |
+|---|---|
+| `/uz`, `/ru` | Mashina tanlash → mos qismlar, kategoriya filtri (`?mod=…&cat=…`) |
+| `/uz/qism/[id]` | Qism: mashinangizga mosmi, sotuvchilar takliflari (TOP birinchi), analoglar, mos mashinalar |
+| `/uz/qidiruv?q=…` | Imlo xatolariga chidamli qidiruv (`pg_trgm` + sinonimlar: "kalodka" → kolodka); mashinangizga moslari birinchi |
+
+Qidiruv hozircha Postgres `pg_trgm` bilan — alohida server kerak emas. Katalog kattalashganda Meilisearch'ga o'tiladi.
 
 ## Tuzilma
 

@@ -3,11 +3,11 @@
  * katalog ma'lumoti EMAS. Moslik va narxlar namoyish uchun.
  * Ishga tushirish: npm run db:reset
  */
-import { PGlite } from "@electric-sql/pglite";
+import { createPglite } from "./client";
 import { drizzle } from "drizzle-orm/pglite";
 import * as s from "./schema";
 
-const client = new PGlite(process.env.PGLITE_DIR ?? "./.data/pglite");
+const client = createPglite();
 const db = drizzle(client, { schema: s });
 
 type Fuel = (typeof s.fuelEnum.enumValues)[number];
