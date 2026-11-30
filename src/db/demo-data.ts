@@ -1,16 +1,13 @@
 /**
- * DEMO seed. Barcha qism raqamlari "DEMO-" bilan boshlanadi — bu haqiqiy
+ * DEMO ma'lumotlar. Barcha qism raqamlari "DEMO-" bilan boshlanadi — bu haqiqiy
  * katalog ma'lumoti EMAS. Moslik va narxlar namoyish uchun.
- * Ishga tushirish: npm run db:reset
+ * Ishlatiladi: `npm run db:seed` (src/db/seed.ts) va testlar (test/db.ts).
  */
-import { existsSync } from "node:fs";
-import { Pool } from "pg";
-import { drizzle } from "drizzle-orm/node-postgres";
+import { sql } from "drizzle-orm";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import * as s from "./schema";
 
-if (existsSync(".env.local")) process.loadEnvFile(".env.local");
-const client = new Pool({ connectionString: process.env.DATABASE_URL, max: 1 });
-const db = drizzle(client, { schema: s });
+export type AnyDb = PgDatabase<PgQueryResultHKT, typeof s>;
 
 type Fuel = (typeof s.fuelEnum.enumValues)[number];
 type Tr = (typeof s.transmissionEnum.enumValues)[number];
@@ -102,9 +99,10 @@ let r = 42;
 const rand = () => ((r = (r * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
 const round = (n: number) => Math.round(n / 1000) * 1000;
 
-async function main() {
+export async function seedDemo(db: AnyDb) {
+  r = 42;
   for (const t of ["part_requests","order_status_log","order_items","orders","import_rows","promotions","offers","sellers","user_garage","users","part_crossrefs","part_fitments","parts","brands","categories","modifications","generations","models","makes"]) {
-    await client.query(`TRUNCATE TABLE "${t}" RESTART IDENTITY CASCADE;`);
+    await db.execute(sql.raw(`TRUNCATE TABLE "${t}" RESTART IDENTITY CASCADE;`));
   }
 
   const [chevy] = await db.insert(s.makes).values({ name: "Chevrolet", slug: "chevrolet" }).returning();
@@ -192,8 +190,5 @@ async function main() {
   const now = new Date();
   await db.insert(s.promotions).values({ offerId: firstOffer.id, type: "top", startsAt: now, endsAt: new Date(now.getTime() + 7 * 864e5) });
 
-  console.log(`✓ Seed: ${VEHICLES.length} model, ${partCount} qism, ${offerCount} taklif, ${sellerRows.length} sotuvchi`);
-  await client.end();
+  return { models: VEHICLES.length, parts: partCount, offers: offerCount, sellers: sellerRows.length };
 }
-
-main().catch((e) => { console.error(e); process.exit(1); });
