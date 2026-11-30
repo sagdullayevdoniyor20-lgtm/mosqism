@@ -134,7 +134,13 @@ async function main() {
     brandIds.set(name, b.id);
   }
 
-  const sellerRows = await db.insert(s.sellers).values(SELLERS).returning();
+  // Demo hisoblar (faqat lokal dev kirish orqali): sotuvchi 1-do'konga bog'langan, admin
+  const [demoSeller] = await db.insert(s.users).values({ name: "Demo sotuvchi", role: "seller" }).returning();
+  await db.insert(s.users).values({ name: "Demo admin", role: "admin" });
+  const sellerRows = await db
+    .insert(s.sellers)
+    .values(SELLERS.map((x, i) => ({ ...x, userId: i === 0 ? demoSeller.id : null, phone: `+99890000000${i + 2}` })))
+    .returning();
 
   let partCount = 0, offerCount = 0, n = 1000;
   for (const t of TEMPLATES) {

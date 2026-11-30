@@ -3,7 +3,7 @@
     "title": "Mosqism — mashinangizga mos ehtiyot qismlar",
     "description": "Mashinangizni tanlang va faqat unga mos keladigan ehtiyot qismlarni ko'ring. Original va analoglar, bir nechta do'kon narxlari."
   },
-  "header": { "search": "Qism nomi yoki raqami", "lang": "Русский", "cart": "Savat", "login": "Kirish", "orders": "Buyurtmalarim", "logout": "Chiqish" },
+  "header": { "search": "Qism nomi yoki raqami", "lang": "Русский", "cart": "Savat", "login": "Kirish", "orders": "Buyurtmalarim", "logout": "Chiqish", "cabinet": "Kabinet", "admin": "Admin" },
   "auth": {
     "title": "Mosqism'ga kirish",
     "subtitle": "Telegram orqali bir bosishda kiring — parol kerak emas.",
@@ -11,7 +11,64 @@
     "error": "Telegram ma'lumotini tekshirib bo'lmadi. Qaytadan urinib ko'ring.",
     "devTitle": "Ishlab chiqish rejimi",
     "devNote": "Faqat lokal sinov uchun — production'da bu tugma bo'lmaydi.",
-    "devButton": "Demo xaridor sifatida kirish"
+    "devButton": "Demo xaridor sifatida kirish",
+    "devSeller": "Demo sotuvchi",
+    "devAdmin": "Demo admin"
+  },
+  "seller": {
+    "cabinet": "Sotuvchi kabineti",
+    "notSeller": "Bu sahifa faqat do'kon egalari uchun.",
+    "unverified": "Do'koningiz hali tasdiqlanmagan — admin tekshiruvidan keyin \"Tasdiqlangan do'kon\" belgisi chiqadi.",
+    "tabs": { "orders": "Buyurtmalar", "offers": "Takliflar", "import": "Prays-list import" },
+    "stats": { "newOrders": "Yangi buyurtmalar", "activeOffers": "Faol takliflar", "outOfStock": "Tugagan", "revenue": "Yetkazilgan savdo" },
+    "noOrders": "Hozircha buyurtma yo'q.",
+    "buyer": "Xaridor",
+    "next": "Keyingi holat",
+    "cancelItems": "Bekor qilish",
+    "offers": {
+      "part": "Qism",
+      "price": "Narx (so'm)",
+      "stock": "Qoldiq",
+      "save": "Saqlash",
+      "saved": "Saqlandi",
+      "active": "Faol",
+      "hidden": "Yashirilgan",
+      "hide": "Yashirish",
+      "show": "Ko'rsatish",
+      "top": "TOP 7 kun",
+      "topUntil": "TOP: {d} gacha",
+      "topNote": "MVP: TOP bepul. Real ishga tushganda pullik bo'ladi.",
+      "empty": "Takliflar yo'q — prays-list import qiling."
+    },
+    "import": {
+      "title": "CSV prays-list yuklash",
+      "help": "Excel'dan \"CSV\" sifatida saqlang. Ustunlar (birinchi qator — sarlavha): part_number, price, stock, condition. Ajratgich — vergul yoki nuqtali vergul. condition: yangi, bu_a, bu_b, bu_c (bo'sh bo'lsa — yangi).",
+      "file": "CSV fayl (1 MB gacha)",
+      "submit": "Yuklash",
+      "sending": "Yuklanmoqda…",
+      "result": "Natija: {updated} ta yangilandi, {created} ta yangi taklif, {unmatched} ta katalogda topilmadi (admin bog'laydi), {invalid} ta xato qator.",
+      "errors": { "file": "CSV fayl tanlang (1 MB gacha).", "header": "Sarlavha qatorida part_number va price ustunlari bo'lishi kerak.", "empty": "Faylda ma'lumot yo'q." },
+      "example": "Namuna"
+    }
+  },
+  "admin": {
+    "title": "Admin panel",
+    "notAdmin": "Bu sahifa faqat admin uchun.",
+    "sellers": "Do'konlar",
+    "verify": "Tasdiqlash",
+    "unverify": "Tasdiqni olish",
+    "verified": "Tasdiqlangan",
+    "notVerified": "Tasdiqlanmagan",
+    "fitments": "Tasdiqlanmagan mosliklar",
+    "fitmentsHelp": "Sotuvchi kiritgan yoki tekshirilmagan moslik. Tasdiqlansa — xaridorga yashil \"tasdiqlangan\" belgisi chiqadi.",
+    "approve": "Tasdiqlash",
+    "remove": "O'chirish",
+    "unmatched": "Katalogda topilmagan import qatorlari",
+    "unmatchedHelp": "Qism ID'sini kiriting — taklif yaratiladi. Yoki o'tkazib yuboring.",
+    "partId": "Qism ID",
+    "link": "Bog'lash",
+    "skip": "O'tkazish",
+    "none": "Hammasi tartibda — ish yo'q."
   },
   "cart": {
     "title": "Savat",

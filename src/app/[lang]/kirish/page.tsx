@@ -56,10 +56,20 @@ async function LoginOptions({ lang, t, searchParams }: { lang: Locale; t: Dictio
             <FlaskConical className="size-4" aria-hidden /> {t.auth.devTitle}
           </p>
           <p className="mt-1 text-sm text-amber-800/80">{t.auth.devNote}</p>
-          <form action={devLogin} className="mt-4">
+          <form action={devLogin} className="mt-4 grid gap-2">
             <input type="hidden" name="lang" value={lang} />
             <input type="hidden" name="next" value={next} />
-            <button className="h-11 w-full rounded-lg bg-[#1F2937] font-semibold text-white hover:bg-black">{t.auth.devButton}</button>
+            <button name="role" value="buyer" className="h-11 w-full rounded-lg bg-[#1F2937] font-semibold text-white hover:bg-black">
+              {t.auth.devButton}
+            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button name="role" value="seller" className="h-10 rounded-lg border border-amber-400 bg-white text-sm font-medium text-amber-900 hover:bg-amber-100">
+                {t.auth.devSeller}
+              </button>
+              <button name="role" value="admin" className="h-10 rounded-lg border border-amber-400 bg-white text-sm font-medium text-amber-900 hover:bg-amber-100">
+                {t.auth.devAdmin}
+              </button>
+            </div>
           </form>
         </section>
       )}

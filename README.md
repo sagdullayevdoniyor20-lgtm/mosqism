@@ -2,7 +2,7 @@
 
 **Mashinangizga mos. Aniq.** — avto ehtiyot qismlar marketpleysi. Asosiy g'oya: mashinani tanlaysiz va faqat unga **mos keladigan** qismlarni ko'rasiz (original + analoglar, bir nechta do'kon narxi).
 
-> Hozircha MVP 3-bosqich. Barcha qism raqamlari `DEMO-` bilan boshlanadi — bu namoyish ma'lumotlari, haqiqiy katalog emas.
+> Hozircha MVP 4-bosqich. Barcha qism raqamlari `DEMO-` bilan boshlanadi — bu namoyish ma'lumotlari, haqiqiy katalog emas.
 > To'lov — faqat TEST rejim (haqiqiy pul yechilmaydi).
 
 ## Stack
@@ -41,7 +41,7 @@ npm run dev        # http://localhost:3000
 
 `.env.local` da `TELEGRAM_BOT_TOKEN` va `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME` (@BotFather), botga `/setdomain` bilan
 sayt domenini ulang. Telegram vidjeti `localhost` da ishlamaydi — lokalda `/uz/kirish` sahifasida faqat dev rejimidagi
-"Demo xaridor" tugmasi bor (production'da yo'q).
+"Demo xaridor / Demo sotuvchi / Demo admin" tugmalari bor (production'da yo'q; sotuvchi va admin hisoblari seed'da yaratiladi).
 
 ## Sahifalar
 
@@ -54,6 +54,10 @@ sayt domenini ulang. Telegram vidjeti `localhost` da ishlamaydi — lokalda `/uz
 | `/uz/savat` | Savat (sotuvchilar bo'yicha) va rasmiylashtirish: telefon, olib ketish / yetkazish, to'lov usuli |
 | `/uz/tolov/[id]` | TEST to'lov (Click/Payme o'rniga) |
 | `/uz/buyurtmalar` | Buyurtmalar, sotuvchilarga bo'lingan tarkib, status tarixi, bekor qilish |
+| `/uz/sotuvchi` | Sotuvchi kabineti: statistika, buyurtmalar va holat zanjiri (yangi → tasdiqlandi → yig'ilmoqda → tayyor/yo'lda → yetkazildi), bekor qilish |
+| `/uz/sotuvchi/takliflar` | Narx va qoldiqni tahrirlash, yashirish, TOP (7 kun, MVP'da bepul) |
+| `/uz/sotuvchi/import` | CSV prays-list: `part_number;price;stock;condition` — OEM raqam bo'yicha bog'lanadi, topilmagani adminga |
+| `/uz/admin` | Do'konlarni tasdiqlash, tasdiqlanmagan mosliklar, bog'lanmagan import qatorlari |
 
 Qidiruv hozircha Postgres `pg_trgm` bilan — alohida server kerak emas. Katalog kattalashganda Meilisearch'ga o'tiladi.
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Package, ShoppingCart, User } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingCart, User } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { getCurrentUser } from "@/lib/session";
 import { cartCount, readCart } from "@/lib/cart";
@@ -9,8 +9,20 @@ export async function HeaderUser({ lang, t }: { lang: Locale; t: Dictionary }) {
   const [user, cart] = await Promise.all([getCurrentUser(), readCart()]);
   const count = cartCount(cart);
 
+  const cabinet = user?.role === "seller" ? "/sotuvchi" : user?.role === "admin" ? "/admin" : null;
+
   return (
     <div className="flex shrink-0 items-center gap-1">
+      {cabinet && (
+        <Link
+          href={`/${lang}${cabinet}`}
+          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-primary hover:bg-accent"
+          title={user?.role === "admin" ? t.header.admin : t.header.cabinet}
+        >
+          <LayoutDashboard className="size-5" aria-hidden />
+          <span className="hidden md:inline">{user?.role === "admin" ? t.header.admin : t.header.cabinet}</span>
+        </Link>
+      )}
       {user ? (
         <Link
           href={`/${lang}/buyurtmalar`}

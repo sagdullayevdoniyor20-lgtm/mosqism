@@ -137,6 +137,7 @@ export async function getPart(id: number) {
 export async function getPartFitments(partId: number) {
   "use cache";
   cacheLife("hours");
+  cacheTag("offers");
   return db
     .select({
       modId: s.modifications.id,
@@ -163,7 +164,7 @@ export async function getOffers(partId: number) {
   "use cache";
   cacheLife("minutes");
   cacheTag("offers");
-  const isTop = sql<boolean>`exists (select 1 from ${s.promotions} where ${s.promotions.offerId} = ${s.offers.id} and now() between ${s.promotions.startsAt} and ${s.promotions.endsAt})`;
+  const isTop = sql<boolean>`exists (select 1 from "promotions" pr where pr."offer_id" = "offers"."id" and now() between pr."starts_at" and pr."ends_at")`;
   return db
     .select({
       id: s.offers.id,
