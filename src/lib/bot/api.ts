@@ -23,7 +23,7 @@ export async function tg<T = unknown>(method: string, body: Record<string, unkno
 
 type Button = { text: string; url?: string; callback_data?: string };
 
-export function sendMessage(chatId: number, text: string, buttons?: Button[][], replyTo?: number) {
+export function sendMessage(chatId: number | string, text: string, buttons?: Button[][], replyTo?: number) {
   return tg("sendMessage", {
     chat_id: chatId,
     text,

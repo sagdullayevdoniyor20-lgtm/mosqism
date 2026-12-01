@@ -93,6 +93,7 @@ export default async function PartPage({ params }: Props) {
                       {o.seller}
                       {o.verifiedSeller && <BadgeCheck className="size-4 text-primary" aria-label={t.part.verifiedSeller} />}
                       {o.isTop && <span className="rounded bg-primary px-1.5 py-0.5 text-[10px] font-bold text-primary-foreground">{t.part.top}</span>}
+                      {o.demo && <span className="rounded border border-dashed px-1.5 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">{t.part.demoBadge}</span>}
                       {o.rating && (
                         <span className="inline-flex items-center gap-0.5 text-xs font-normal text-muted-foreground">
                           <Star className="size-3 fill-amber-400 text-amber-400" aria-hidden /> {o.rating}
@@ -117,7 +118,11 @@ export default async function PartPage({ params }: Props) {
                     <p className={cn("text-xl font-bold", o.stock === 0 && "text-muted-foreground line-through")}>
                       {fmtPrice(o.price)} {t.units.sum}
                     </p>
-                    <AddToCart offerId={o.id} disabled={o.stock === 0} lang={lang} labels={t.cart} />
+                    {o.demo ? (
+                      <span className="text-xs font-medium text-muted-foreground">{t.part.demoNote}</span>
+                    ) : (
+                      <AddToCart offerId={o.id} disabled={o.stock === 0} lang={lang} labels={t.cart} />
+                    )}
                   </div>
                 </li>
               ))}

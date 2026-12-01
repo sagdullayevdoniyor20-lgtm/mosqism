@@ -19,7 +19,9 @@ export async function addToCart(_prev: CartActionState, formData: FormData): Pro
   const [offer] = await db
     .select({ stock: s.offers.stock })
     .from(s.offers)
-    .where(and(eq(s.offers.id, offerId), eq(s.offers.active, true)));
+    .innerJoin(s.sellers, eq(s.offers.sellerId, s.sellers.id))
+    // Namuna (demo) e'lonlar sotilmaydi
+    .where(and(eq(s.offers.id, offerId), eq(s.offers.active, true), eq(s.sellers.demo, false)));
   if (!offer || offer.stock < 1) return { ok: false, at: Date.now() };
 
   const cart = await readCart();

@@ -3,7 +3,17 @@
     "title": "Mosqism — mashinangizga mos ehtiyot qismlar",
     "description": "Mashinangizni tanlang va faqat unga mos keladigan ehtiyot qismlarni ko'ring. Original va analoglar, bir nechta do'kon narxlari."
   },
-  "header": { "search": "Qism nomi yoki raqami", "lang": "Русский", "cart": "Savat", "login": "Kirish", "orders": "Buyurtmalarim", "logout": "Chiqish", "cabinet": "Kabinet", "admin": "Admin" },
+  "header": {
+    "search": "Qism nomi yoki raqami",
+    "lang": "Русский",
+    "cart": "Savat",
+    "login": "Kirish",
+    "orders": "Buyurtmalarim",
+    "logout": "Chiqish",
+    "cabinet": "Kabinet",
+    "admin": "Admin",
+    "post": "E'lon berish"
+  },
   "auth": {
     "title": "Mosqism'ga kirish",
     "subtitle": "Telegram orqali bir bosishda kiring — parol kerak emas.",
@@ -19,8 +29,17 @@
     "cabinet": "Sotuvchi kabineti",
     "notSeller": "Bu sahifa faqat do'kon egalari uchun.",
     "unverified": "Do'koningiz hali tasdiqlanmagan — admin tekshiruvidan keyin \"Tasdiqlangan do'kon\" belgisi chiqadi.",
-    "tabs": { "orders": "Buyurtmalar", "offers": "Takliflar", "import": "Prays-list import" },
-    "stats": { "newOrders": "Yangi buyurtmalar", "activeOffers": "Faol takliflar", "outOfStock": "Tugagan", "revenue": "Yetkazilgan savdo" },
+    "tabs": {
+      "orders": "Buyurtmalar",
+      "offers": "Takliflar",
+      "import": "Prays-list import"
+    },
+    "stats": {
+      "newOrders": "Yangi buyurtmalar",
+      "activeOffers": "Faol takliflar",
+      "outOfStock": "Tugagan",
+      "revenue": "Yetkazilgan savdo"
+    },
     "noOrders": "Hozircha buyurtma yo'q.",
     "buyer": "Xaridor",
     "next": "Keyingi holat",
@@ -47,7 +66,11 @@
       "submit": "Yuklash",
       "sending": "Yuklanmoqda…",
       "result": "Natija: {updated} ta yangilandi, {created} ta yangi taklif, {unmatched} ta katalogda topilmadi (admin bog'laydi), {invalid} ta xato qator.",
-      "errors": { "file": "CSV fayl tanlang (1 MB gacha).", "header": "Sarlavha qatorida part_number va price ustunlari bo'lishi kerak.", "empty": "Faylda ma'lumot yo'q." },
+      "errors": {
+        "file": "CSV fayl tanlang (1 MB gacha).",
+        "header": "Sarlavha qatorida part_number va price ustunlari bo'lishi kerak.",
+        "empty": "Faylda ma'lumot yo'q."
+      },
       "example": "Namuna"
     }
   },
@@ -126,9 +149,25 @@
     "cancel": "Buyurtmani bekor qilish",
     "pickupAt": "Olib ketish manzili",
     "deliveryTo": "Yetkazish manzili",
-    "status": { "yangi": "Yangi", "tasdiqlandi": "Tasdiqlandi", "yigilmoqda": "Yig'ilmoqda", "yolda": "Yo'lda", "tayyor": "Olib ketishga tayyor", "yetkazildi": "Yetkazildi", "bekor": "Bekor qilindi" },
-    "payStatus": { "kutilmoqda": "To'lov kutilmoqda", "tolandi": "To'landi", "qaytarildi": "Pul qaytarildi" },
-    "payMethod": { "naqd": "Naqd", "click": "Click", "payme": "Payme" },
+    "status": {
+      "yangi": "Yangi",
+      "tasdiqlandi": "Tasdiqlandi",
+      "yigilmoqda": "Yig'ilmoqda",
+      "yolda": "Yo'lda",
+      "tayyor": "Olib ketishga tayyor",
+      "yetkazildi": "Yetkazildi",
+      "bekor": "Bekor qilindi"
+    },
+    "payStatus": {
+      "kutilmoqda": "To'lov kutilmoqda",
+      "tolandi": "To'landi",
+      "qaytarildi": "Pul qaytarildi"
+    },
+    "payMethod": {
+      "naqd": "Naqd",
+      "click": "Click",
+      "payme": "Payme"
+    },
     "pay": "To'lash"
   },
   "payment": {
@@ -166,6 +205,8 @@
     "all": "Hammasi"
   },
   "part": {
+    "demoBadge": "Namuna",
+    "demoNote": "Namuna e'lon — sotilmaydi",
     "back": "Orqaga",
     "partNumber": "Qism raqami",
     "brand": "Brend",
@@ -190,8 +231,22 @@
     "verified": "Tasdiqlangan",
     "unverified": "Sotuvchi ma'lumoti",
     "specs": "Xususiyatlar",
-    "conditions": { "yangi": "Yangi", "bu_a": "B/u · a'lo", "bu_b": "B/u · yaxshi", "bu_c": "B/u · o'rtacha" },
-    "positions": { "old": "old", "orqa": "orqa", "chap": "chap", "ong": "o'ng", "old_chap": "old chap", "old_ong": "old o'ng", "orqa_chap": "orqa chap", "orqa_ong": "orqa o'ng" }
+    "conditions": {
+      "yangi": "Yangi",
+      "bu_a": "B/u · a'lo",
+      "bu_b": "B/u · yaxshi",
+      "bu_c": "B/u · o'rtacha"
+    },
+    "positions": {
+      "old": "old",
+      "orqa": "orqa",
+      "chap": "chap",
+      "ong": "o'ng",
+      "old_chap": "old chap",
+      "old_ong": "old o'ng",
+      "orqa_chap": "orqa chap",
+      "orqa_ong": "orqa o'ng"
+    }
   },
   "search": {
     "title": "Qidiruv",
@@ -200,8 +255,17 @@
     "short": "Kamida 2 ta harf yozing.",
     "fitsFirst": "Mashinangizga moslari birinchi ko'rsatilgan"
   },
-  "fuel": { "benzin": "benzin", "metan": "metan", "propan": "propan", "dizel": "dizel", "elektr": "elektr" },
-  "units": { "sum": "so'm", "now": "hozirgacha" },
+  "fuel": {
+    "benzin": "benzin",
+    "metan": "metan",
+    "propan": "propan",
+    "dizel": "dizel",
+    "elektr": "elektr"
+  },
+  "units": {
+    "sum": "so'm",
+    "now": "hozirgacha"
+  },
   "pwa": {
     "offline": "Internet yo'q. Ulanish tiklanishi bilan so'rovlar avtomatik qayta yuboriladi.",
     "install": "Mosqism'ni telefon ekraniga qo'shing — ilova kabi tez ochiladi.",
@@ -209,5 +273,63 @@
     "installIos": "Ulashish tugmasini bosing, keyin \"Ekranga qo'shish\" (На экран «Домой»).",
     "dismiss": "Yopish"
   },
-  "demo": "Demo ma'lumotlar: qism raqamlari va narxlar namoyish uchun."
+  "demo": "Demo ma'lumotlar: qism raqamlari va narxlar namoyish uchun.",
+  "listing": {
+    "title": "E'lon berish",
+    "subtitle": "Ehtiyot qismingizni mashinasiga mos holda joylang — xaridor faqat o'z mashinasiga tushadigan qismni ko'radi.",
+    "benefits": [
+      "Bepul: e'lon joylash va sotish uchun komissiya yo'q",
+      "Buyurtma va xaridor so'rovlari darhol Telegram'ga keladi",
+      "Prays-listni Excel/CSV bilan bir zumda yuklash",
+      "TOP — e'lonni ro'yxat boshiga chiqarish"
+    ],
+    "loginTitle": "Boshlash uchun kiring",
+    "loginText": "Telegram orqali bir bosishda — parol kerak emas.",
+    "login": "Telegram orqali kirish",
+    "shopTitle": "1-qadam: do'koningiz",
+    "shopText": "Bir marta to'ldiriladi. Admin tekshirgach \"Tasdiqlangan do'kon\" belgisi chiqadi — e'lonlar esa hoziroq ko'rinadi.",
+    "shopName": "Do'kon nomi",
+    "shopNamePh": "Masalan: Chilonzor Avto Qismlar",
+    "phone": "Telefon",
+    "address": "Manzil",
+    "addressPh": "Shahar, bozor/ko'cha, rasta raqami",
+    "delivers": "Yetkazib berish xizmatim bor",
+    "shopSubmit": "Do'konni ochish",
+    "adminNote": "Admin hisobi bilan do'kon ochib bo'lmaydi — boshqa Telegram hisobidan kiring.",
+    "formTitle": "Yangi e'lon",
+    "models": "Qaysi mashinalarga mos?",
+    "category": "Turkum",
+    "choose": "Tanlang",
+    "nameUz": "Qism nomi",
+    "nameUzPh": "Masalan: Old tormoz kolodkasi",
+    "nameRu": "Nomi ruscha (ixtiyoriy)",
+    "brand": "Brend",
+    "brandPh": "GM, Bosch, Valeo…",
+    "partNumber": "Qism raqami (OEM yoki artikul)",
+    "partNumberHint": "Qism qutisida yoki eski qismda yozilgan. Katalogda bo'lsa — e'lon shunga qo'shiladi.",
+    "price": "Narx (so'm)",
+    "stock": "Soni",
+    "condition": "Holati",
+    "submit": "E'lonni joylash",
+    "submitting": "Joylanmoqda…",
+    "success": "E'lon joylandi!",
+    "viewPart": "E'lonni ko'rish",
+    "myOffers": "Barcha e'lonlarim",
+    "bulk": "Ko'p qism bormi? Prays-listni CSV bilan yuklang",
+    "fitNote": "Moslik \"sotuvchi aytgan\" belgisi bilan chiqadi, admin tekshirgach — \"tasdiqlangan\".",
+    "errors": {
+      "auth": "Avval kiring.",
+      "role": "Bu hisob bilan do'kon ochib bo'lmaydi.",
+      "shopName": "Do'kon nomini yozing.",
+      "phone": "Telefon raqami noto'g'ri: +998 XX XXX XX XX",
+      "address": "Manzilni to'liqroq yozing.",
+      "models": "Kamida bitta mashinani tanlang.",
+      "category": "Turkumni tanlang.",
+      "name": "Qism nomini yozing (kamida 3 harf).",
+      "brand": "Brendni yozing.",
+      "partNumber": "Qism raqami: 3–40 belgi, lotin harflari va raqamlar.",
+      "price": "Narx: 1 000 so'mdan 100 mln so'mgacha.",
+      "stock": "Soni: 0–10 000."
+    }
+  }
 }
