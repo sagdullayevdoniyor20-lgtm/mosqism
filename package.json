@@ -15,7 +15,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "bot:setup": "tsx scripts/bot-setup.mts"
+    "bot:setup": "tsx scripts/bot-setup.mts",
+    "db:deploy": "tsx scripts/db-deploy.mts",
+    "vercel-build": "npm run db:deploy && next build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
