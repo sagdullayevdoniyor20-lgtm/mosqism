@@ -6,6 +6,7 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/i18n";
 import { getSessionUserId } from "@/lib/session";
 import { safeNext } from "@/lib/telegram";
 import { devLogin } from "@/app/actions/auth";
+import { BotLogin } from "@/components/bot-login";
 import { TelegramLogin } from "@/components/telegram-login";
 
 type Props = PageProps<"/[lang]/kirish">;
@@ -42,7 +43,10 @@ async function LoginOptions({ lang, t, searchParams }: { lang: Locale; t: Dictio
 
       <section className="rounded-xl border p-5">
         {configured && bot ? (
-          <TelegramLogin bot={bot} authUrl={authUrl} />
+          <div className="space-y-4">
+            <TelegramLogin bot={bot} authUrl={authUrl} />
+            <BotLogin next={next} t={t.auth} />
+          </div>
         ) : (
           <p className="flex gap-3 text-sm text-muted-foreground">
             <Send className="mt-0.5 size-5 shrink-0 text-[#229ED9]" aria-hidden /> {t.auth.notConfigured}

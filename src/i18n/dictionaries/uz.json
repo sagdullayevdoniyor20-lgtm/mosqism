@@ -23,7 +23,12 @@
     "devNote": "Faqat lokal sinov uchun — production'da bu tugma bo'lmaydi.",
     "devButton": "Demo xaridor sifatida kirish",
     "devSeller": "Demo sotuvchi",
-    "devAdmin": "Demo admin"
+    "devAdmin": "Demo admin",
+    "botButton": "Bot orqali kirish",
+    "botWaiting": "Telegram'da @mosqismbot ochildi: «Start», keyin «✅ Kirish» tugmasini bosing — bu sahifa o'zi kiradi.",
+    "botOpen": "Bot ochilmadimi?",
+    "botExpired": "Vaqt tugadi — tugmani qaytadan bosing.",
+    "or": "yoki"
   },
   "seller": {
     "cabinet": "Sotuvchi kabineti",
