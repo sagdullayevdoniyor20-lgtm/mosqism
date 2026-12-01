@@ -10,7 +10,8 @@ import * as s from "../src/db/schema";
 import { seedDemo } from "../src/db/demo-data";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
-const url = process.env.DATABASE_URL;
+// Migratsiya uchun pooler'siz ulanish (Neon: DATABASE_URL_UNPOOLED), bo'lmasa — oddiy
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!url) {
   console.error("✗ DATABASE_URL yo'q — Vercel'da Neon bazasini loyihaga ulang");
   process.exit(1);
