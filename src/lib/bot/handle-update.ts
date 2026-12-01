@@ -5,6 +5,7 @@ import { searchParts } from "@/lib/queries";
 import { upsertTelegramUser } from "@/lib/users";
 import { fmtPrice } from "@/lib/format";
 import { esc, sendMessage, sendPhoto, siteUrl, tg } from "./api";
+import { BOT_LOGIN_PREFIX, confirmLoginToken } from "@/lib/bot-login";
 import { botTexts, type BotLang } from "./texts";
 
 // Telegram Update'ning bizga kerakli qismi
@@ -39,6 +40,12 @@ export async function handleUpdate(update: Update) {
   const chatId = msg.chat.id;
   const text = (msg.text ?? msg.caption ?? "").trim();
   const photo = msg.photo?.at(-1)?.file_id; // eng katta o'lcham
+
+  // Saytdan "Bot orqali kirish": /start login_<token> → tasdiqlash tugmasi
+  const loginToken = text.match(new RegExp(`^/start ${BOT_LOGIN_PREFIX}([A-Za-z0-9_-]{20,60})$`))?.[1];
+  if (loginToken) {
+    return sendMessage(chatId, t.loginConfirm, [[{ text: t.loginButton, callback_data: `login:${loginToken}` }]]);
+  }
 
   if (text.startsWith("/start")) {
     await upsertTelegramUser(msg.from);
@@ -84,6 +91,7 @@ export async function handleUpdate(update: Update) {
 
 /** "Topib bering" tugmasi: so'rov matni — tugma ostidagi xabar javob bergan asl xabar. */
 async function handleCallback(cb: NonNullable<Update["callback_query"]>) {
+  if (cb.data?.startsWith("login:")) return handleLoginCallback(cb, cb.data.slice(6));
   await tg("answerCallbackQuery", { callback_query_id: cb.id });
   const original = cb.message?.reply_to_message;
   if (cb.data !== "req" || !cb.message || !original) return;
@@ -151,4 +159,19 @@ async function relaySellerAnswer(msg: Message, requestId: number) {
   await db.update(s.partRequests).set({ status: "javob_berildi" }).where(eq(s.partRequests.id, req.id));
   await sendMessage(msg.chat.id, botTexts[sellerLang].answerSent);
   return true;
+}
+
+/** "✅ Kirish" bosildi: token shu Telegram foydalanuvchisiga bog'lanadi, sayt sahifasi o'zi kiradi. */
+async function handleLoginCallback(cb: NonNullable<Update["callback_query"]>, token: string) {
+  const t = botTexts[langOf(cb.from)];
+  const userId = await upsertTelegramUser(cb.from);
+  const ok = await confirmLoginToken(token, userId);
+  await tg("answerCallbackQuery", { callback_query_id: cb.id, text: ok ? t.loginDone : t.loginExpired });
+  if (cb.message) {
+    await tg("editMessageText", {
+      chat_id: cb.message.chat.id,
+      message_id: cb.message.message_id,
+      text: ok ? `✅ ${t.loginDone}` : `⌛ ${t.loginExpired}`,
+    });
+  }
 }

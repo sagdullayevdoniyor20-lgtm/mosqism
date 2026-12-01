@@ -171,3 +171,49 @@ describe("buyurtma xabarnomalari", () => {
     expect(calls).toEqual([]);
   });
 });
+
+describe("bot orqali kirish", () => {
+  it("sayt token beradi → bot /start → '✅ Kirish' → sayt sessiya ochadi (bir marta)", async () => {
+    const { startBotLogin, checkBotLogin } = await import("@/app/actions/auth");
+    const { getSessionUserId } = await import("@/lib/session");
+    process.env.TELEGRAM_BOT_USERNAME = "@mosqismbot";
+
+    const res = await startBotLogin();
+    expect(res?.url).toMatch(/^https:\/\/t\.me\/mosqismbot\?start=login_[A-Za-z0-9_-]{32}$/);
+    const token = res!.url.split("login_")[1];
+    expect(await checkBotLogin()).toBe("pending");
+
+    await handleUpdate(msg(BUYER_TG, `/start login_${token}`));
+    const confirm = sent(BUYER_TG).at(-1)!;
+    expect(JSON.stringify(confirm.body.reply_markup)).toContain(`login:${token}`);
+    expect(await checkBotLogin()).toBe("pending"); // /start o'zi kiritmaydi — tugma kerak
+
+    await handleUpdate({
+      update_id: updateId++,
+      callback_query: { id: "cb-login", from: { id: BUYER_TG, first_name: "Ali" }, data: `login:${token}`, message: { message_id: 9, chat: { id: BUYER_TG, type: "private" } } },
+    });
+    expect(calls.some((c) => c.method === "editMessageText" && String(c.body.text).includes("tasdiqlandi"))).toBe(true);
+
+    expect(await checkBotLogin()).toBe("ok");
+    const [u] = await db.select({ id: s.users.id }).from(s.users).where(eq(s.users.telegramId, BUYER_TG));
+    expect(await getSessionUserId()).toBe(u.id);
+    expect(await checkBotLogin()).toBe("expired"); // token ikkinchi marta ishlamaydi
+  });
+
+  it("boshqa brauzer (cookie'siz) yoki eskirgan token bilan kirib bo'lmaydi", async () => {
+    const { startBotLogin, checkBotLogin } = await import("@/app/actions/auth");
+    process.env.TELEGRAM_BOT_USERNAME = "mosqismbot";
+    const token = (await startBotLogin())!.url.split("login_")[1];
+    // Token eskirdi (6 daqiqa oldin yaratilgan)
+    const { hashToken } = await import("@/lib/bot-login");
+    await db.update(s.loginTokens).set({ createdAt: new Date(Date.now() - 6 * 60_000) }).where(eq(s.loginTokens.tokenHash, hashToken(token)));
+    await handleUpdate({
+      update_id: updateId++,
+      callback_query: { id: "cb-old", from: { id: BUYER_TG }, data: `login:${token}`, message: { message_id: 10, chat: { id: BUYER_TG, type: "private" } } },
+    });
+    expect(calls.some((c) => c.method === "answerCallbackQuery" && String(c.body.text).includes("eskirgan"))).toBe(true);
+    expect(await checkBotLogin()).toBe("expired");
+    cookieJar.clear();
+    expect(await checkBotLogin()).toBe("expired");
+  });
+});

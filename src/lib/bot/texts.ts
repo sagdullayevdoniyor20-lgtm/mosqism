@@ -32,6 +32,12 @@ export const botTexts = {
     answerSent: "✅ Javobingiz xaridorga yuborildi.",
     requestClosed: "Bu so'rov yopilgan.",
     openSite: "🌐 Saytni ochish",
+    loginConfirm:
+      "🔐 <b>Mosqism saytiga kirish</b>\n\nKirishni tasdiqlash uchun pastdagi tugmani bosing.\n" +
+      "<i>Saytda o'zingiz \"Bot orqali kirish\" tugmasini bosmagan bo'lsangiz — bosmang.</i>",
+    loginButton: "✅ Kirish",
+    loginDone: "Kirish tasdiqlandi — saytga qayting, sahifa o'zi yangilanadi.",
+    loginExpired: "Havola eskirgan. Saytda \"Bot orqali kirish\" tugmasini qaytadan bosing.",
   },
   ru: {
     welcome: (name: string) =>
@@ -62,5 +68,11 @@ export const botTexts = {
     answerSent: "✅ Ваш ответ отправлен покупателю.",
     requestClosed: "Этот запрос закрыт.",
     openSite: "🌐 Открыть сайт",
+    loginConfirm:
+      "🔐 <b>Вход на сайт Mosqism</b>\n\nНажмите кнопку ниже, чтобы подтвердить вход.\n" +
+      "<i>Если вы не нажимали «Войти через бота» на сайте — не нажимайте.</i>",
+    loginButton: "✅ Войти",
+    loginDone: "Вход подтверждён — вернитесь на сайт, страница обновится сама.",
+    loginExpired: "Ссылка устарела. Нажмите «Войти через бота» на сайте ещё раз.",
   },
 } satisfies Record<BotLang, Record<string, unknown>>;

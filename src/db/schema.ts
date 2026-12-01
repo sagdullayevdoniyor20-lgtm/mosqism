@@ -229,3 +229,11 @@ export const partRequests = pgTable("part_requests", {
   status: requestStatusEnum("status").notNull().default("ochiq"),
   createdAt: createdAt(),
 });
+
+// Bot orqali kirish: sayt token yaratadi (cookie'da), bot tasdiqlaganda user_id yoziladi
+export const loginTokens = pgTable("login_tokens", {
+  tokenHash: text("token_hash").primaryKey(), // sha256(token)
+  userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
+  createdAt: createdAt(),
+  usedAt: timestamp("used_at", { withTimezone: true }),
+});
