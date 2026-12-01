@@ -55,7 +55,7 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
     .select({ id: s.offers.id, price: s.offers.price, stock: s.offers.stock, sellerId: s.offers.sellerId, delivers: s.sellers.delivers })
     .from(s.offers)
     .innerJoin(s.sellers, eq(s.offers.sellerId, s.sellers.id))
-    .where(and(inArray(s.offers.id, ids), eq(s.offers.active, true)));
+    .where(and(inArray(s.offers.id, ids), eq(s.offers.active, true), eq(s.sellers.demo, false)));
   if (offers.length !== ids.length || offers.some((o) => o.stock < cart[o.id])) return { error: "stock", fields };
   if (delivery === "sotuvchi_yetkazadi" && offers.some((o) => !o.delivers)) return { error: "noDelivery", fields };
 

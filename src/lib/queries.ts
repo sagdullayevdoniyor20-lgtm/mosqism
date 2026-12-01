@@ -185,6 +185,7 @@ export async function getOffers(partId: number) {
       rating: s.sellers.rating,
       verifiedSeller: s.sellers.verified,
       delivers: s.sellers.delivers,
+      demo: s.sellers.demo,
       isTop,
     })
     .from(s.offers)

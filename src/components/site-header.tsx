@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { HeaderUser } from "@/components/header-user";
 
@@ -26,6 +26,14 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
             className="h-10 w-full rounded-lg border bg-muted/40 pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </form>
+        <Link
+          href={`/${lang}/elon-berish`}
+          aria-label={t.header.post}
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-primary px-2.5 py-2 text-sm font-semibold text-primary-foreground hover:bg-[#EA580C]"
+        >
+          <Plus className="size-4" aria-hidden />
+          <span className="hidden md:inline">{t.header.post}</span>
+        </Link>
         <Link
           href={`/${other}`}
           className="shrink-0 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"

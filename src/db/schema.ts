@@ -151,6 +151,7 @@ export const sellers = pgTable("sellers", {
   rating: numeric("rating", { precision: 2, scale: 1 }),
   verified: boolean("verified").notNull().default(false),
   delivers: boolean("delivers").notNull().default(false),
+  demo: boolean("demo").notNull().default(false), // namuna do'kon: e'lonlari sotilmaydi
 });
 
 export const offers = pgTable(

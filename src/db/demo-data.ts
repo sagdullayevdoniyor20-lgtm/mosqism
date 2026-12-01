@@ -137,7 +137,7 @@ export async function seedDemo(db: AnyDb) {
   await db.insert(s.users).values({ name: "Demo admin", role: "admin" });
   const sellerRows = await db
     .insert(s.sellers)
-    .values(SELLERS.map((x, i) => ({ ...x, userId: i === 0 ? demoSeller.id : null, phone: `+99890000000${i + 2}` })))
+    .values(SELLERS.map((x, i) => ({ ...x, demo: true, userId: i === 0 ? demoSeller.id : null, phone: `+99890000000${i + 2}` })))
     .returning();
 
   let partCount = 0, offerCount = 0, n = 1000;
