@@ -39,7 +39,7 @@ npm run dev        # http://localhost:3000
 
 ### Telegram login
 
-`.env.local` da `TELEGRAM_BOT_TOKEN` va `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME` (@BotFather), botga `/setdomain` bilan
+`.env.local` da `TELEGRAM_BOT_TOKEN` va `TELEGRAM_BOT_USERNAME` (@BotFather), botga `/setdomain` bilan
 sayt domenini ulang. Telegram vidjeti `localhost` da ishlamaydi — lokalda `/uz/kirish` sahifasida faqat dev rejimidagi
 "Demo xaridor / Demo sotuvchi / Demo admin" tugmalari bor (production'da yo'q; sotuvchi va admin hisoblari seed'da yaratiladi).
 

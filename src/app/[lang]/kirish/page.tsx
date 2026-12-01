@@ -32,7 +32,7 @@ async function LoginOptions({ lang, t, searchParams }: { lang: Locale; t: Dictio
   const next = safeNext(typeof sp.next === "string" ? sp.next : null, `/${lang}`);
   if (await getSessionUserId()) redirect(next);
 
-  const bot = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME;
+  const bot = (process.env.TELEGRAM_BOT_USERNAME ?? process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME)?.replace(/^@/, "");
   const configured = Boolean(bot && process.env.TELEGRAM_BOT_TOKEN);
   const authUrl = `/api/auth/telegram?lang=${lang}&next=${encodeURIComponent(next)}`;
 
