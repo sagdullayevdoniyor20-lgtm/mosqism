@@ -2,7 +2,7 @@
 
 **Mashinangizga mos. Aniq.** — avto ehtiyot qismlar marketpleysi. Asosiy g'oya: mashinani tanlaysiz va faqat unga **mos keladigan** qismlarni ko'rasiz (original + analoglar, bir nechta do'kon narxi).
 
-> Hozircha MVP 4-bosqich. Barcha qism raqamlari `DEMO-` bilan boshlanadi — bu namoyish ma'lumotlari, haqiqiy katalog emas.
+> Hozircha MVP 5-bosqich (deploy oldidan). Barcha qism raqamlari `DEMO-` bilan boshlanadi — bu namoyish ma'lumotlari, haqiqiy katalog emas.
 > To'lov — faqat TEST rejim (haqiqiy pul yechilmaydi).
 
 ## Stack
@@ -43,6 +43,46 @@ npm run dev        # http://localhost:3000
 sayt domenini ulang. Telegram vidjeti `localhost` da ishlamaydi — lokalda `/uz/kirish` sahifasida faqat dev rejimidagi
 "Demo xaridor / Demo sotuvchi / Demo admin" tugmalari bor (production'da yo'q; sotuvchi va admin hisoblari seed'da yaratiladi).
 
+### Telegram bot
+
+Bot — `POST /api/telegram` (webhook, `TELEGRAM_WEBHOOK_SECRET` bilan himoyalangan). Deploy'dan keyin bir marta:
+
+```bash
+# .env.local (yoki Vercel env): TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, NEXT_PUBLIC_SITE_URL=https://...
+npm run bot:setup    # setWebhook + buyruqlar (/start, /sorov, /yordam) + tavsif (uz, ru)
+```
+
+- **Qism qidirish**: qism nomi yoki raqamini yozing — saytdagi qidiruv (imlo xatolariga chidamli), 5 ta natija havola bilan
+- **"Qism topib bering"**: topilmasa "Topib bering" tugmasi yoki rasm yuboring → so'rov (`part_requests`) Telegram'i ulangan
+  tasdiqlangan do'konlarga boradi → do'kon shu xabarga **reply** qiladi → javob (narx, telefon, manzil) xaridorga yetkaziladi.
+  Kuniga 5 ta so'rov
+- **Xabarnomalar**: yangi buyurtma → sotuvchiga; holat o'zgardi → xaridorga; xaridor bekor qildi → sotuvchiga.
+  `after()` bilan — javobni sekinlashtirmaydi; token bo'lmasa jim o'tkazib yuboriladi. Xabar faqat Telegram orqali kirganlarga
+  (login vidjeti `request_access=write` so'raydi)
+
+### PWA
+
+`manifest.webmanifest` (standalone, maskable ikonka), `public/sw.js` — statik fayllar keshlanadi, tarmoq yo'q bo'lsa
+`/offline.html`; shaxsiy sahifalar (savat, buyurtmalar) keshlanmaydi. `experimental.useOffline`: uzilishda navigatsiya va
+server actionlar kutib turadi va aloqa tiklanganda qayta yuboriladi. Android'da "O'rnatish" tugmasi, iOS'da yo'riqnoma.
+Service worker faqat production build'da (`npm run build && npm start`) ro'yxatdan o'tadi.
+
+## Testlar
+
+```bash
+npm test             # Vitest — baza kerak emas: har test fayli uchun xotirada PGlite (migratsiya + demo seed)
+npm run typecheck
+npm run lint
+```
+
+Qamrov: moslik so'rovi (faqat tanlangan mashina, eng arzon faol taklif), qidiruv sinonimlari, buyurtmaning sotuvchilarga
+bo'linishi va qoldiq (yetmasa — tranzaksiya bekor), bekor qilish, sotuvchi holat zanjiri va umumiy holat, ruxsatlar,
+CSV import, sessiya va Telegram imzolari, bot (qidiruv, so'rov → do'kon → javob, limit) va buyurtma xabarnomalari.
+`next/cache`, `next/headers`, `redirect`, `after` — `test/setup.ts` da almashtirilgan. CI: `.github/workflows/ci.yml`.
+
+Lighthouse (mobil, production build): bosh sahifa — Performance 95–99, LCP 0.8s; qism sahifasi — 97, LCP 0.9s, CLS 0;
+SEO 100, Best practices 100. Accessibility 96–97: oq matn + `#F97316` tugmalar kontrasti 2.8:1 (WCAG 4.5:1 talab qiladi).
+
 ## Sahifalar
 
 | Yo'l | Nima |
@@ -67,10 +107,13 @@ Qidiruv hozircha Postgres `pg_trgm` bilan — alohida server kerak emas. Katalog
 brand/              logo, favicon, brend qo'llanma (brand.html)
 docs/reja.py        reja jadvali (Google Sheets'ga yuklanadi)
 drizzle/            SQL migratsiyalar
-scripts/            db-server.mts (lokal Postgres), db-reset.mts
-src/db/             schema.ts, index.ts (pg ulanish), seed.ts
-src/app/actions/    server actionlar: savat, buyurtma, kirish
-src/lib/            session, cart, orders, telegram, queries
+scripts/            db-server.mts (lokal Postgres), db-reset.mts, bot-setup.mts
+src/db/             schema.ts, index.ts (pg ulanish), demo-data.ts (seedDemo), seed.mts
+src/app/actions/    server actionlar: savat, buyurtma, kirish, sotuvchi, admin
+src/app/api/        telegram (bot webhook), auth/telegram (login)
+src/lib/            session, cart, orders, telegram, queries, notify (xabarnomalar)
+src/lib/bot/        bot: api.ts (Bot API), handle-update.ts, texts.ts (uz, ru)
+test/               Vitest testlari, test bazasi (PGlite)
 src/i18n/           lug'atlar (uz, ru)
 src/lib/queries.ts  so'rovlar — getFittingParts() asosiy moslik so'rovi
 src/proxy.ts        / → /uz yoki /ru (cookie yoki brauzer tili)

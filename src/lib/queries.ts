@@ -110,6 +110,14 @@ export type FittingPart = Awaited<ReturnType<typeof getFittingParts>>[number];
 
 // ── Qism sahifasi ────────────────────────────────────────
 
+/** Oldindan prerender qilinadigan qismlar (generateStaticParams). Qolganlari birinchi ochilganda keshlanadi. */
+export async function getPrerenderPartIds(limit = 500) {
+  "use cache";
+  cacheLife("hours");
+  const rows = await db.select({ id: s.parts.id }).from(s.parts).orderBy(asc(s.parts.id)).limit(limit);
+  return rows.map((r) => r.id);
+}
+
 export async function getPart(id: number) {
   "use cache";
   cacheLife("hours");

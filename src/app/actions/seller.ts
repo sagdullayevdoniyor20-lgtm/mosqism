@@ -2,9 +2,11 @@
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { updateTag } from "next/cache";
+import { after } from "next/server";
 import { db, schema as s } from "@/db";
 import { requireSeller } from "@/lib/auth";
 import { nextStatus, type ItemStatus } from "@/lib/seller";
+import { notifyOrderStatus } from "@/lib/notify";
 
 const ORDER: ItemStatus[] = ["yangi", "tasdiqlandi", "yigilmoqda", "yolda", "tayyor", "yetkazildi"];
 const toInt = (v: FormDataEntryValue | null) => {
@@ -12,7 +14,7 @@ const toInt = (v: FormDataEntryValue | null) => {
   return Number.isSafeInteger(n) ? n : null;
 };
 
-/** Buyurtmaning umumiy holati = sotuvchilar qismlaridan eng orqada qolgani. */
+/** Buyurtmaning umumiy holati = sotuvchilar qismlaridan eng orqada qolgani. O'zgargan bo'lsa — yangi holat. */
 async function recomputeOrder(tx: Parameters<Parameters<typeof db.transaction>[0]>[0], orderId: number, byUserId: number) {
   const items = await tx.select({ status: s.orderItems.status }).from(s.orderItems).where(eq(s.orderItems.orderId, orderId));
   const live = items.map((i) => i.status).filter((st) => st !== "bekor");
@@ -24,8 +26,9 @@ async function recomputeOrder(tx: Parameters<Parameters<typeof db.transaction>[0
       .set({ status, paymentStatus: status === "bekor" && order.paymentStatus === "tolandi" ? "qaytarildi" : order.paymentStatus })
       .where(eq(s.orders.id, orderId));
     await tx.insert(s.orderStatusLog).values({ orderId, status, byUserId });
+    return { buyerId: order.userId, changedTo: status };
   }
-  return order.userId;
+  return { buyerId: order.userId, changedTo: null };
 }
 
 /** Sotuvchi o'z qismlarini keyingi holatga o'tkazadi yoki bekor qiladi. */
@@ -35,7 +38,7 @@ export async function advanceOrderItems(formData: FormData) {
   const cancel = formData.get("cancel") === "1";
   if (!orderId) return;
 
-  const buyerId = await db.transaction(async (tx) => {
+  const result = await db.transaction(async (tx) => {
     const [order] = await tx.select({ delivery: s.orders.delivery }).from(s.orders).where(eq(s.orders.id, orderId));
     if (!order) return null;
     const items = await tx
@@ -60,8 +63,10 @@ export async function advanceOrderItems(formData: FormData) {
   });
 
   updateTag(`seller-${sellerId}`);
-  if (buyerId) updateTag(`orders-${buyerId}`);
+  if (result) updateTag(`orders-${result.buyerId}`);
   if (cancel) updateTag("offers");
+  const changedTo = result?.changedTo;
+  if (changedTo) after(() => notifyOrderStatus(orderId, changedTo));
 }
 
 async function ownOffer(sellerId: number, offerId: number | null) {

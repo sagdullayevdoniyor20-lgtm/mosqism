@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5433/postgres
+      SESSION_SECRET: ci-only-secret-ci-only-secret-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # Build prerender paytida bazaga murojaat qiladi — lokal PGlite bilan
+      - name: Build
+        run: |
+          npm run db:server &
+          npx --yes wait-on -t 60000 tcp:127.0.0.1:5433
+          npm run db:migrate
+          npm run db:seed
+          npm run build

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { BadgeCheck, Car, CircleCheck, CircleHelp, CircleX, MapPin, Star, Truck } from "lucide-react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/i18n";
-import { getAnalogs, getModification, getOffers, getPart, getPartFitments } from "@/lib/queries";
+import { getAnalogs, getModification, getOffers, getPart, getPartFitments, getPrerenderPartIds } from "@/lib/queries";
 import { getGarageModId } from "@/lib/garage";
 import { carLabel, fmtPrice } from "@/lib/format";
 import { Price } from "@/components/part-card";
@@ -12,38 +12,39 @@ import { AddToCart } from "@/components/add-to-cart";
 import { cn } from "@/lib/utils";
 
 type Props = PageProps<"/[lang]/qism/[id]">;
+type Fitment = Awaited<ReturnType<typeof getPartFitments>>[number];
+
+// Qism sahifalari build paytida prerender qilinadi; garajga bog'liq qismlar (cookie) — alohida Suspense'da
+export async function generateStaticParams() {
+  return (await getPrerenderPartIds()).map((id) => ({ id: String(id) }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, id } = await params;
-  const part = hasLocale(lang) ? await getPart(Number(id)) : null;
+  const part = hasLocale(lang) && /^\d+$/.test(id) ? await getPart(Number(id)) : null;
   if (!part) return {};
   const name = lang === "ru" ? part.nameRu : part.nameUz;
-  return { title: `${name} ${part.brand} ${part.partNumber} — Mosqism` };
+  const description =
+    lang === "ru"
+      ? `${name} ${part.brand}, номер ${part.partNumber}: совместимые автомобили, аналоги и цены продавцов на Mosqism.`
+      : `${name} ${part.brand}, raqami ${part.partNumber}: qaysi mashinalarga mos, analoglari va sotuvchilar narxlari — Mosqism.`;
+  return { title: `${name} ${part.brand} ${part.partNumber} — Mosqism`, description };
 }
 
-export default function PartPage({ params }: Props) {
-  return (
-    <Suspense fallback={<div className="mx-auto h-96 max-w-6xl animate-pulse px-4 py-8" />}>
-      <PartView params={params} />
-    </Suspense>
-  );
-}
-
-async function PartView({ params }: { params: Props["params"] }) {
+// params Suspense'dan tashqarida: ro'yxatdagi qismlar to'liq tayyor HTML bo'lib keladi (skelet almashinuvisiz, CLS yo'q),
+// ro'yxatda yo'qlari birinchi so'rovda render qilinib keshlanadi.
+export default async function PartPage({ params }: Props) {
   const { lang, id } = await params;
   if (!hasLocale(lang) || !/^\d+$/.test(id)) notFound();
   const partId = Number(id);
-  const [t, part, fitments, offers, analogs, garageId] = await Promise.all([
+  const [t, part, fitments, offers, analogs] = await Promise.all([
     getDictionary(lang),
     getPart(partId),
     getPartFitments(partId),
     getOffers(partId),
     getAnalogs(partId),
-    getGarageModId(),
   ]);
   if (!part) notFound();
-  const garage = garageId ? await getModification(garageId) : null;
-  const myFit = garage ? fitments.find((f) => f.modId === garage.id) : undefined;
   const name = lang === "ru" ? part.nameRu : part.nameUz;
 
   return (
@@ -75,7 +76,10 @@ async function PartView({ params }: { params: Props["params"] }) {
             ))}
           </dl>
 
-          <FitBanner lang={lang} t={t} garage={garage} myFit={myFit} />
+          {/* Fallback = garajsiz holat: yangi mehmon uchun hech narsa almashmaydi (LCP darhol) */}
+          <Suspense fallback={<FitBanner lang={lang} t={t} garage={null} myFit={undefined} />}>
+            <GarageFit lang={lang} t={t} fitments={fitments} />
+          </Suspense>
 
           <h2 className="mt-8 text-lg font-bold">{t.part.offers}</h2>
           {offers.length === 0 ? (
@@ -142,26 +146,46 @@ async function PartView({ params }: { params: Props["params"] }) {
 
           <section className="rounded-xl border p-4">
             <h2 className="font-bold">{t.part.fitsVehicles}</h2>
-            <ul className="mt-2 space-y-2 text-sm">
-              {fitments.map((f) => (
-                <li key={f.modId} className={cn("flex items-start gap-2", garage?.id === f.modId && "font-semibold text-primary")}>
-                  {f.verified ? (
-                    <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label={t.part.verified} />
-                  ) : (
-                    <CircleHelp className="mt-0.5 size-4 shrink-0 text-amber-600" aria-label={t.part.unverified} />
-                  )}
-                  <span>
-                    Chevrolet {carLabel(f, t.units.now)} · {t.fuel[f.fuel]}
-                    {f.position && <span className="text-muted-foreground"> · {t.part.positions[f.position]}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <Suspense fallback={<FitmentList t={t} fitments={fitments} garageId={null} />}>
+              <GarageFitmentList t={t} fitments={fitments} />
+            </Suspense>
           </section>
         </aside>
       </div>
     </div>
   );
+}
+
+function FitmentList({ t, fitments, garageId }: { t: Dictionary; fitments: Fitment[]; garageId: number | null }) {
+  return (
+    <ul className="mt-2 space-y-2 text-sm">
+      {fitments.map((f) => (
+        <li key={f.modId} className={cn("flex items-start gap-2", garageId === f.modId && "font-semibold text-primary")}>
+          {f.verified ? (
+            <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label={t.part.verified} />
+          ) : (
+            <CircleHelp className="mt-0.5 size-4 shrink-0 text-amber-600" aria-label={t.part.unverified} />
+          )}
+          <span>
+            Chevrolet {carLabel(f, t.units.now)} · {t.fuel[f.fuel]}
+            {f.position && <span className="text-muted-foreground"> · {t.part.positions[f.position]}</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Garajdagi mashina ro'yxatda ajratib ko'rsatiladi (cookie — so'rov vaqtida) */
+async function GarageFitmentList({ t, fitments }: { t: Dictionary; fitments: Fitment[] }) {
+  return <FitmentList t={t} fitments={fitments} garageId={await getGarageModId()} />;
+}
+
+async function GarageFit({ lang, t, fitments }: { lang: Locale; t: Dictionary; fitments: Fitment[] }) {
+  const garageId = await getGarageModId();
+  const garage = garageId ? await getModification(garageId) : null;
+  const myFit = garage ? fitments.find((f) => f.modId === garage.id) : undefined;
+  return <FitBanner lang={lang} t={t} garage={garage} myFit={myFit} />;
 }
 
 function FitBanner({
