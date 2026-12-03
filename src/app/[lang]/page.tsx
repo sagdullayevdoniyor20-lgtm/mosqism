@@ -17,22 +17,28 @@ export default async function Home({ params, searchParams }: Props) {
   const t = await getDictionary(lang);
 
   return (
-    <section className="border-b bg-accent/60">
-      <div className="mx-auto max-w-6xl px-4 pt-10 sm:pt-14">
-        <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl">{t.hero.title}</h1>
-        <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t.hero.subtitle}</p>
-      </div>
+    <>
+      <section className="bg-steel text-white">
+        <div className="mx-auto max-w-6xl px-4 pt-10 sm:pt-16">
+          <h1 className="max-w-3xl font-heading text-5xl font-bold leading-[0.95] sm:text-7xl lg:text-8xl">
+            {t.hero.title}
+          </h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#C3CAD0] sm:text-lg">{t.hero.subtitle}</p>
+        </div>
+      </section>
       <Suspense fallback={<PickerSkeleton />}>
         <Garage lang={lang} t={t} searchParams={searchParams} />
       </Suspense>
-    </section>
+    </>
   );
 }
 
 function PickerSkeleton() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:pb-10">
-      <div className="h-[132px] animate-pulse rounded-2xl border bg-card" />
+    <div className="bg-steel">
+      <div className="mx-auto max-w-6xl px-4 pt-8">
+        <div className="h-[150px] animate-pulse rounded-t-lg border-t-[6px] border-signal bg-card" />
+      </div>
     </div>
   );
 }
@@ -51,7 +57,8 @@ async function Garage({ lang, t, searchParams }: { lang: Locale; t: Dictionary; 
 
   return (
     <>
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:pb-10">
+      <div className="bg-steel">
+        <div className="mx-auto max-w-6xl px-4 pt-8">
         <VehiclePicker
           key={mod?.id ?? "none"}
           lang={lang}
@@ -60,13 +67,31 @@ async function Garage({ lang, t, searchParams }: { lang: Locale; t: Dictionary; 
           initialModelId={mod?.modelId}
           initialModId={mod?.id}
         />
-      </div>
-      {mod && (
-        <div className="bg-background">
-          <Results lang={lang} t={t} mod={mod} parts={parts} cat={cat} />
         </div>
-      )}
+      </div>
+      {mod ? <Results lang={lang} t={t} mod={mod} parts={parts} cat={cat} /> : <HowItWorks t={t} />}
     </>
+  );
+}
+
+function HowItWorks({ t }: { t: Dictionary }) {
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <h2 className="font-heading text-4xl font-bold leading-none sm:text-5xl">{t.how.title}</h2>
+      <ol className="mt-8 grid gap-6 sm:grid-cols-3">
+        {t.how.steps.map((step, i) => (
+          <li key={step.t} className="flex gap-4">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-signal font-heading text-3xl font-bold text-signal-foreground">
+              {i + 1}
+            </span>
+            <div>
+              <p className="text-lg font-semibold">{step.t}</p>
+              <p className="mt-1 leading-relaxed text-muted-foreground">{step.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -97,13 +122,13 @@ function Results({
   const chip = (active: boolean) =>
     cn(
       "shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
-      active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary hover:text-primary",
+      active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary",
     );
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
-      <h2 className="text-xl font-bold sm:text-2xl">
-        {carLabel(mod, t.units.now)} <span className="font-normal text-muted-foreground">{t.results.for}</span>
+      <h2 className="font-heading text-3xl font-bold leading-tight sm:text-4xl">
+        {carLabel(mod, t.units.now)} <span className="font-sans text-xl font-normal text-muted-foreground sm:text-2xl">{t.results.for}</span>
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {parts.length} {t.results.count}

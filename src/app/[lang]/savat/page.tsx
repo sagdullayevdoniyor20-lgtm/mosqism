@@ -91,7 +91,7 @@ async function CartView({ lang, t }: { lang: Locale; t: Dictionary }) {
         ) : (
           <Link
             href={`/${lang}/kirish?next=${encodeURIComponent(`/${lang}/savat`)}`}
-            className="flex h-12 items-center justify-center rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-[#EA580C]"
+            className="flex h-12 items-center justify-center rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-primary/85"
           >
             {t.checkout.loginFirst}
           </Link>

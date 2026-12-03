@@ -54,7 +54,7 @@ function Pay({ lang, t, order }: { lang: Locale; t: Dictionary; order: NonNullab
           <form action={confirmTestPayment} className="mt-6 space-y-3">
             <input type="hidden" name="lang" value={lang} />
             <input type="hidden" name="orderId" value={order.id} />
-            <button className="h-12 w-full rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-[#EA580C]">
+            <button className="h-12 w-full rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-primary/85">
               {t.payment.confirm}
             </button>
             <Link href={`/${lang}/buyurtmalar/${order.id}`} className="block text-center text-sm text-muted-foreground hover:text-primary">

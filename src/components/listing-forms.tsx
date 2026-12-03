@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type ReactNode } from "react";
 import { createListing, registerShop } from "@/app/actions/listing";
 import type { ListingOptions } from "@/lib/listing";
 import type { Dictionary } from "@/i18n";
@@ -8,8 +8,20 @@ import type { Dictionary } from "@/i18n";
 type T = Dictionary["listing"];
 
 const input =
-  "h-11 w-full rounded-lg border bg-background px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 aria-invalid:border-red-500";
-const label = "mb-1.5 block text-sm font-medium";
+  "h-12 w-full rounded-md border-[1.5px] bg-card px-3 text-base outline-none focus:border-primary aria-invalid:border-red-600";
+const label = "mb-1.5 block text-sm font-semibold text-muted-foreground";
+const box = "space-y-4 rounded-lg border-2 bg-card p-5 sm:p-6";
+
+function Legend({ n, children }: { n: number; children: ReactNode }) {
+  return (
+    <legend className="flex items-center gap-2.5 px-1.5 text-lg font-semibold">
+      <span className="inline-flex size-7 items-center justify-center rounded bg-signal font-heading text-xl font-bold text-signal-foreground">
+        {n}
+      </span>
+      {children}
+    </legend>
+  );
+}
 
 function Err({ show, text }: { show: boolean; text: string }) {
   return show ? (
@@ -45,7 +57,7 @@ export function ShopForm({ lang, t }: { lang: string; t: T }) {
         <input type="checkbox" name="delivers" value="1" className="size-4 accent-primary" /> {t.delivers}
       </label>
       <Err show={e === "auth" || e === "role"} text={e === "auth" || e === "role" ? t.errors[e] : ""} />
-      <button disabled={pending} className="h-12 w-full rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-[#EA580C] disabled:opacity-60">
+      <button disabled={pending} className="h-13 w-full rounded-md bg-primary text-base font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-60">
         {t.shopSubmit}
       </button>
     </form>
@@ -69,15 +81,15 @@ export function ListingForm({
   const v = (k: string) => (typeof f[k] === "string" ? (f[k] as string) : undefined);
   const chosen = new Set(Array.isArray(f.models) ? f.models : []);
   return (
-    <form action={action} className="space-y-5">
+    <form action={action} className="space-y-6">
       <input type="hidden" name="lang" value={lang} />
-      <fieldset>
-        <legend className={label}>{t.models}</legend>
+      <fieldset className={box}>
+        <Legend n={1}>{t.steps.car}</Legend>
         <div className="flex flex-wrap gap-2">
           {options.models.map((m) => (
             <label key={m.id} className="cursor-pointer">
               <input type="checkbox" name="models" value={m.id} defaultChecked={chosen.has(String(m.id))} className="peer sr-only" />
-              <span className="inline-block rounded-full border px-4 py-2 text-sm font-medium peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+              <span className="inline-block rounded-full border-[1.5px] px-4 py-2.5 text-sm font-medium peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
                 {m.name}
               </span>
             </label>
@@ -86,6 +98,8 @@ export function ListingForm({
         <Err show={e === "models"} text={t.errors.models} />
       </fieldset>
 
+      <fieldset className={box}>
+      <Legend n={2}>{t.steps.part}</Legend>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="categoryId" className={label}>{t.category}</label>
@@ -119,10 +133,13 @@ export function ListingForm({
       <div>
         <label htmlFor="partNumber" className={label}>{t.partNumber}</label>
         <input id="partNumber" name="partNumber" required maxLength={40} defaultValue={v("partNumber")} className={`${input} font-mono uppercase`} aria-invalid={e === "partNumber"} aria-describedby="pn-hint" />
-        <p id="pn-hint" className="mt-1 text-xs text-muted-foreground">{t.partNumberHint}</p>
+        <p id="pn-hint" className="mt-2 rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground">{t.partNumberHint}</p>
         <Err show={e === "partNumber"} text={t.errors.partNumber} />
       </div>
+      </fieldset>
 
+      <fieldset className={box}>
+      <Legend n={3}>{t.steps.price}</Legend>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         <div>
           <label htmlFor="price" className={label}>{t.price}</label>
@@ -144,8 +161,10 @@ export function ListingForm({
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground">{t.fitNote}</p>
-      <button disabled={pending} className="h-12 w-full rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-[#EA580C] disabled:opacity-60">
+      </fieldset>
+
+      <p className="text-sm text-muted-foreground">{t.fitNote}</p>
+      <button disabled={pending} className="h-13 w-full rounded-md bg-primary text-base font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-60">
         {pending ? t.submitting : t.submit}
       </button>
     </form>

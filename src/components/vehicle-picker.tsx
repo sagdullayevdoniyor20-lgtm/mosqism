@@ -26,11 +26,11 @@ export function VehiclePicker({
   const mods = vehicles.find((v) => v.modelId === modelId)?.mods ?? [];
 
   const selectCls =
-    "h-12 w-full rounded-lg border bg-background px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:opacity-50";
+    "h-13 w-full rounded-md border-[1.5px] bg-card px-3 text-base text-foreground outline-none focus:border-primary disabled:opacity-50";
 
   return (
     <form
-      className="rounded-2xl border bg-card p-4 shadow-sm sm:p-5"
+      className="rounded-t-lg border-t-[6px] border-signal bg-card p-5 text-foreground sm:p-7"
       onSubmit={(e) => {
         e.preventDefault();
         if (modId) {
@@ -40,10 +40,10 @@ export function VehiclePicker({
       }}
     >
       <p className="mb-3 flex items-center gap-2 font-semibold">
-        <Car className="size-5 text-primary" aria-hidden /> {labels.title}
+        <Car className="size-5" aria-hidden /> {labels.title}
       </p>
       <div className="grid gap-3 sm:grid-cols-[1fr_1.4fr_auto]">
-        <label className="grid gap-1 text-sm text-muted-foreground">
+        <label className="grid gap-1.5 text-sm font-semibold text-muted-foreground">
           {labels.model}
           <select
             className={selectCls}
@@ -61,7 +61,7 @@ export function VehiclePicker({
             ))}
           </select>
         </label>
-        <label className="grid gap-1 text-sm text-muted-foreground">
+        <label className="grid gap-1.5 text-sm font-semibold text-muted-foreground">
           {labels.modification}
           <select
             className={selectCls}
@@ -80,7 +80,7 @@ export function VehiclePicker({
         <button
           type="submit"
           disabled={!modId}
-          className="h-12 self-end rounded-lg bg-primary px-5 font-semibold text-primary-foreground transition hover:bg-[#EA580C] disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-13 self-end rounded-md bg-primary px-6 font-semibold text-primary-foreground transition hover:bg-primary/85 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {labels.show}
         </button>

@@ -69,7 +69,7 @@ function Order({ lang, t, order, fresh }: { lang: Locale; t: Dictionary; order: 
       {needsPay && (
         <Link
           href={`/${lang}/tolov/${order.id}`}
-          className="mt-4 inline-flex h-11 items-center rounded-lg bg-primary px-5 font-semibold text-primary-foreground hover:bg-[#EA580C]"
+          className="mt-4 inline-flex h-11 items-center rounded-lg bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary/85"
         >
           {t.orders.pay} · {fmtPrice(order.total)} {t.units.sum}
         </Link>
