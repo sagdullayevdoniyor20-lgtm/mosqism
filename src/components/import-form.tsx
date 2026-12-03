@@ -21,7 +21,7 @@ export function ImportForm({ t }: { t: Dictionary["seller"]["import"] }) {
       </label>
       <button
         disabled={pending}
-        className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground hover:bg-[#EA580C] disabled:opacity-60"
+        className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-60"
       >
         <FileUp className="size-4" aria-hidden /> {pending ? t.sending : t.submit}
       </button>

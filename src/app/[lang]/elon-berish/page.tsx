@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { CheckCircle2, FileSpreadsheet, Megaphone } from "lucide-react";
+import { CheckCircle2, FileSpreadsheet } from "lucide-react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/i18n";
 import { getCurrentUser } from "@/lib/session";
 import { getSellerByUser } from "@/lib/auth";
@@ -24,19 +24,17 @@ export default async function ListingPage({ params, searchParams }: Props) {
   const t = await getDictionary(lang);
   const L = t.listing;
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:py-10">
-      <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-        <Megaphone className="size-7 text-primary" aria-hidden /> {L.title}
-      </h1>
-      <p className="mt-2 text-muted-foreground">{L.subtitle}</p>
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <h1 className="font-heading text-5xl font-bold leading-none sm:text-6xl">{L.title}</h1>
+      <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{L.subtitle}</p>
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
         {L.benefits.map((b) => (
-          <li key={b} className="flex items-start gap-2 text-sm">
+          <li key={b} className="flex items-start gap-2 rounded-md bg-card px-3 py-2.5 text-sm">
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-hidden /> {b}
           </li>
         ))}
       </ul>
-      <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-xl bg-muted/40" />}>
+      <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-lg bg-card" />}>
         <Step lang={lang} t={t} searchParams={searchParams} />
       </Suspense>
     </div>
@@ -49,25 +47,25 @@ async function Step({ lang, t, searchParams }: { lang: Locale; t: Dictionary; se
 
   if (!user)
     return (
-      <section className="mt-8 rounded-xl border p-6 text-center">
+      <section className="mt-8 rounded-lg border-2 bg-card p-6 text-center">
         <h2 className="text-lg font-bold">{L.loginTitle}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{L.loginText}</p>
         <Link
           href={`/${lang}/kirish?next=${encodeURIComponent(`/${lang}/elon-berish`)}`}
-          className="mt-4 inline-flex h-12 items-center rounded-lg bg-primary px-6 font-semibold text-primary-foreground hover:bg-[#EA580C]"
+          className="mt-4 inline-flex h-12 items-center rounded-md bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary/85"
         >
           {L.login}
         </Link>
       </section>
     );
 
-  if (user.role === "admin") return <p className="mt-8 rounded-xl border p-6 text-muted-foreground">{L.adminNote}</p>;
+  if (user.role === "admin") return <p className="mt-8 rounded-lg border-2 bg-card p-6 text-muted-foreground">{L.adminNote}</p>;
 
   const seller = user.role === "seller" ? await getSellerByUser(user.id) : null;
   if (!seller)
     return (
-      <section className="mt-8 rounded-xl border p-5 sm:p-6">
-        <h2 className="text-lg font-bold">{L.shopTitle}</h2>
+      <section className="mt-8 rounded-lg border-2 bg-card p-5 sm:p-6">
+        <h2 className="font-heading text-2xl font-bold">{L.shopTitle}</h2>
         <p className="mb-5 mt-1 text-sm text-muted-foreground">{L.shopText}</p>
         <ShopForm lang={lang} t={L} />
       </section>
@@ -92,9 +90,9 @@ async function Step({ lang, t, searchParams }: { lang: Locale; t: Dictionary; se
           </p>
         </div>
       )}
-      <section className="mt-8 rounded-xl border p-5 sm:p-6">
-        <h2 className="mb-1 text-lg font-bold">{L.formTitle}</h2>
-        <p className="mb-5 text-sm text-muted-foreground">{seller.shopName}</p>
+      <section className="mt-10">
+        <h2 className="font-heading text-3xl font-bold">{L.formTitle}</h2>
+        <p className="mb-5 mt-1 text-sm text-muted-foreground">{seller.shopName}</p>
         <ListingForm key={createdId ?? "new"} lang={lang} t={L} options={options} conditions={t.part.conditions} />
       </section>
       <Link href={`/${lang}/sotuvchi/import`} className="mt-4 flex items-center gap-2 text-sm font-medium text-primary hover:underline">

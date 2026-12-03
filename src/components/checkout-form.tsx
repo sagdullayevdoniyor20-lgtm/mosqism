@@ -104,7 +104,7 @@ export function CheckoutForm({
       <button
         type="submit"
         disabled={pending}
-        className="h-12 w-full rounded-lg bg-primary font-semibold text-primary-foreground transition hover:bg-[#EA580C] disabled:opacity-60"
+        className="h-12 w-full rounded-lg bg-primary font-semibold text-primary-foreground transition hover:bg-primary/85 disabled:opacity-60"
       >
         {pending ? t.sending : t.submit}
       </button>

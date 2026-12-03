@@ -97,7 +97,7 @@ async function Orders({ lang, t, sellerId }: { lang: Locale; t: Dictionary; sell
                   {next && (
                     <form action={advanceOrderItems} className="flex flex-wrap items-start gap-2 sm:flex-col sm:items-end">
                       <input type="hidden" name="orderId" value={o.orderId} />
-                      <button className="h-10 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-[#EA580C]">
+                      <button className="h-10 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/85">
                         → {t.orders.status[next]}
                       </button>
                       {status !== "yetkazildi" && (

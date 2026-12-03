@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Manrope } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Oswald } from "next/font/google";
 import { getDictionary, hasLocale, locales } from "@/i18n";
 import { SiteHeader } from "@/components/site-header";
 import { InstallPrompt, OfflineBanner, ServiceWorkerRegister } from "@/components/pwa";
 import "../globals.css";
 
-const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-sans" });
+const plex = IBM_Plex_Sans({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600", "700"], variable: "--font-sans" });
+const oswald = Oswald({ subsets: ["latin", "cyrillic"], weight: ["600", "700"], variable: "--font-heading" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin", "cyrillic"], weight: ["500"], variable: "--font-mono" });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1F2937",
+  themeColor: "#15191E",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -34,13 +36,14 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const t = await getDictionary(lang);
 
   return (
-    <html lang={lang} className={`${manrope.variable} h-full antialiased`}>
+    <html lang={lang} className={`${plex.variable} ${oswald.variable} ${plexMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background">
         <OfflineBanner text={t.pwa.offline} />
         <SiteHeader lang={lang} t={t} />
         <main className="flex-1">{children}</main>
-        <footer className="border-t py-6 text-center text-xs text-muted-foreground">
-          © Mosqism · {t.demo}
+        <footer className="bg-steel px-4 py-6 text-center text-xs leading-relaxed text-[#C3CAD0]">
+          <p className="font-heading text-lg font-bold text-white">mosqism</p>
+          <p className="mt-1">{t.demo}</p>
         </footer>
         <InstallPrompt t={t.pwa} />
         <ServiceWorkerRegister />
