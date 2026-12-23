@@ -8,8 +8,16 @@ import { carLabel } from "@/lib/format";
 import { VehiclePicker } from "@/components/vehicle-picker";
 import { PartCard } from "@/components/part-card";
 import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+import { langAlternates } from "@/lib/seo";
 
 type Props = PageProps<"/[lang]">;
+
+// ?mod=…&cat=… filtrlari — bosh sahifaning nusxasi: kanonik manzil filtrsiz bosh sahifa
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  return hasLocale(lang) ? { alternates: langAlternates(lang, "") } : {};
+}
 
 export default async function Home({ params, searchParams }: Props) {
   const { lang } = await params;

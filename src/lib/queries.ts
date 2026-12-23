@@ -108,6 +108,26 @@ export async function getFittingParts(modificationId: number) {
 
 export type FittingPart = Awaited<ReturnType<typeof getFittingParts>>[number];
 
+// ── Sitemap ──────────────────────────────────────────────
+
+/**
+ * Sitemap'ga kiradigan qismlar: kamida bitta faol, namuna bo'lmagan (sellers.demo = false) taklifi bor.
+ * Namuna e'lonlar ("sotilmaydi") Google'ga taklif qilinmaydi.
+ */
+export async function getSitemapParts() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("offers");
+  return db
+    .selectDistinct({ id: s.parts.id })
+    .from(s.parts)
+    .innerJoin(s.offers, eq(s.offers.partId, s.parts.id))
+    .innerJoin(s.sellers, eq(s.offers.sellerId, s.sellers.id))
+    .where(and(eq(s.offers.active, true), eq(s.sellers.demo, false)))
+    .orderBy(asc(s.parts.id))
+    .limit(24_000); // har qism uz + ru = 2 manzil; bitta sitemap fayli 50 000 manzildan oshmasin
+}
+
 // ── Qism sahifasi ────────────────────────────────────────
 
 /** Oldindan prerender qilinadigan qismlar (generateStaticParams). Qolganlari birinchi ochilganda keshlanadi. */
