@@ -28,7 +28,20 @@
     "botWaiting": "Telegram'da @mosqismbot ochildi: «Start», keyin «✅ Kirish» tugmasini bosing — bu sahifa o'zi kiradi.",
     "botOpen": "Bot ochilmadimi?",
     "botExpired": "Vaqt tugadi — tugmani qaytadan bosing.",
-    "or": "yoki"
+    "or": "yoki",
+    "subtitleAll": "Telegram yoki Google orqali bir bosishda kiring — parol kerak emas.",
+    "google": "Google orqali kirish",
+    "googleLink": "Google'ni ulash",
+    "googleError": "Google orqali kirib bo'lmadi. Qaytadan urinib ko'ring.",
+    "googleTaken": "Bu Google hisobi boshqa Mosqism hisobiga ulangan. Hisoblar birlashtirilmaydi — o'sha hisob bilan kiring.",
+    "telegramTaken": "Bu Telegram hisobi boshqa Mosqism hisobiga ulangan. Hisoblar birlashtirilmaydi — o'sha hisob bilan kiring.",
+    "linkTitle": "Kirish usullari",
+    "linkSubtitle": "Hisobingizga ikkinchi kirish usulini ulang — keyin istalganidan kirasiz.",
+    "linked": "Ulangan",
+    "notLinked": "Ulanmagan",
+    "telegramHint": "Buyurtma xabarnomalari va do'konlardan javoblar faqat Telegram orqali keladi — Telegram'ni ulashni tavsiya qilamiz.",
+    "manage": "Kirish usullari",
+    "done": "Tayyor"
   },
   "seller": {
     "cabinet": "Sotuvchi kabineti",

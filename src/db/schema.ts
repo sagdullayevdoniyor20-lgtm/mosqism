@@ -124,6 +124,8 @@ export const partCrossrefs = pgTable(
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   telegramId: bigint("telegram_id", { mode: "number" }).unique(),
+  googleSub: text("google_sub").unique(), // Google hisobining doimiy ID'si (id_token "sub")
+  email: text("email"), // Google bergan email — faqat ko'rsatish uchun, kirish kaliti emas
   phone: text("phone"),
   name: text("name").notNull(),
   role: roleEnum("role").notNull().default("buyer"),

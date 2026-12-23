@@ -38,6 +38,14 @@ export async function SellerShell({
         <span className="text-sm text-muted-foreground">· {t.seller.cabinet}</span>
       </div>
       {!ctx.seller.verified && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">{t.seller.unverified}</p>}
+      {!ctx.user.telegramId && (
+        <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+          {t.auth.telegramHint}{" "}
+          <Link href={`/${lang}/kirish?link=1`} className="font-semibold underline">
+            {t.auth.manage}
+          </Link>
+        </p>
+      )}
       <nav className="mt-5 flex gap-1 border-b">
         {(Object.keys(HREF) as Tab[]).map((k) => (
           <Link
