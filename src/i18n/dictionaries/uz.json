@@ -291,6 +291,7 @@
     "installIos": "Ulashish tugmasini bosing, keyin \"Ekranga qo'shish\" (На экран «Домой»).",
     "dismiss": "Yopish"
   },
+  "footer": { "privacy": "Maxfiylik siyosati" },
   "demo": "Demo ma'lumotlar: qism raqamlari va narxlar namoyish uchun.",
   "listing": {
     "title": "E'lon berish",

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Oswald } from "next/font/google";
 import { getDictionary, hasLocale, locales } from "@/i18n";
@@ -46,6 +47,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <footer className="bg-steel px-4 py-6 text-center text-xs leading-relaxed text-[#C3CAD0]">
           <p className="font-heading text-lg font-bold text-white">mosqism</p>
           <p className="mt-1">{t.demo}</p>
+          <p className="mt-2">
+            <Link href={`/${lang}/maxfiylik`} className="underline underline-offset-2 hover:text-white">
+              {t.footer.privacy}
+            </Link>
+          </p>
         </footer>
         <InstallPrompt t={t.pwa} />
         <ServiceWorkerRegister />
