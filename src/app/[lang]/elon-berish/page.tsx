@@ -8,6 +8,7 @@ import { getCurrentUser } from "@/lib/session";
 import { getSellerByUser } from "@/lib/auth";
 import { getListingOptions } from "@/lib/listing";
 import { ListingForm, ShopForm } from "@/components/listing-forms";
+import { langAlternates } from "@/lib/seo";
 
 type Props = PageProps<"/[lang]/elon-berish">;
 
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = await getDictionary(lang);
-  return { title: `${t.listing.title} — Mosqism`, description: t.listing.subtitle };
+  return { title: `${t.listing.title} — Mosqism`, description: t.listing.subtitle, alternates: langAlternates(lang, "/elon-berish") };
 }
 
 export default async function ListingPage({ params, searchParams }: Props) {

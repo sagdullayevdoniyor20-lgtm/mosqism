@@ -10,6 +10,7 @@ import { carLabel, fmtPrice } from "@/lib/format";
 import { Price } from "@/components/part-card";
 import { AddToCart } from "@/components/add-to-cart";
 import { cn } from "@/lib/utils";
+import { langAlternates } from "@/lib/seo";
 
 type Props = PageProps<"/[lang]/qism/[id]">;
 type Fitment = Awaited<ReturnType<typeof getPartFitments>>[number];
@@ -21,14 +22,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, id } = await params;
-  const part = hasLocale(lang) && /^\d+$/.test(id) ? await getPart(Number(id)) : null;
+  if (!hasLocale(lang)) return {};
+  const part = /^\d+$/.test(id) ? await getPart(Number(id)) : null;
   if (!part) return {};
   const name = lang === "ru" ? part.nameRu : part.nameUz;
   const description =
     lang === "ru"
       ? `${name} ${part.brand}, номер ${part.partNumber}: совместимые автомобили, аналоги и цены продавцов на Mosqism.`
       : `${name} ${part.brand}, raqami ${part.partNumber}: qaysi mashinalarga mos, analoglari va sotuvchilar narxlari — Mosqism.`;
-  return { title: `${name} ${part.brand} ${part.partNumber} — Mosqism`, description };
+  return { title: `${name} ${part.brand} ${part.partNumber} — Mosqism`, description, alternates: langAlternates(lang, `/qism/${id}`) };
 }
 
 // params Suspense'dan tashqarida: ro'yxatdagi qismlar to'liq tayyor HTML bo'lib keladi (skelet almashinuvisiz, CLS yo'q),
