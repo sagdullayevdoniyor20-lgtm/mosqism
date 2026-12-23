@@ -20,6 +20,8 @@ describe("sitemap.xml", () => {
       "https://mosqism.vercel.app/ru",
       "https://mosqism.vercel.app/uz/elon-berish",
       "https://mosqism.vercel.app/ru/elon-berish",
+      "https://mosqism.vercel.app/uz/maxfiylik",
+      "https://mosqism.vercel.app/ru/maxfiylik",
     ]);
   });
 
@@ -39,7 +41,7 @@ describe("sitemap.xml", () => {
       ru: `https://mosqism.vercel.app/ru/qism/${part.id}`,
     });
     expect(entries.some((e) => e.url === `https://mosqism.vercel.app/uz/qism/${hiddenPart.id}`)).toBe(false);
-    expect(entries).toHaveLength(6); // 4 ta umumiy + 1 qism × 2 til
+    expect(entries).toHaveLength(8); // 6 ta umumiy + 1 qism × 2 til
   });
 });
 
