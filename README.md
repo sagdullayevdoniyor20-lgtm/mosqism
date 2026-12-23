@@ -43,6 +43,28 @@ npm run dev        # http://localhost:3000
 sayt domenini ulang. Telegram vidjeti `localhost` da ishlamaydi — lokalda `/uz/kirish` sahifasida faqat dev rejimidagi
 "Demo xaridor / Demo sotuvchi / Demo admin" tugmalari bor (production'da yo'q; sotuvchi va admin hisoblari seed'da yaratiladi).
 
+### Google orqali kirish
+
+Ixtiyoriy: `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET` bo'lmasa, tugma ko'rinmaydi. Kutubxonasiz, OAuth 2.0 + PKCE
+(`src/lib/google.ts`). Telegram'dan farqli o'laroq, `localhost` da ham ishlaydi.
+
+1. Google Cloud Console → *OAuth consent screen*: External, scope'lar `openid`, `email`, `profile` → **Publish app**
+   (aks holda faqat test ro'yxatidagilar kira oladi).
+2. *Credentials → OAuth client ID → Web application* → *Authorized redirect URIs*:
+   `http://localhost:3000/api/auth/google/callback` va `https://<domen>/api/auth/google/callback`.
+3. Kalitlarni `.env.local` va Vercel'ga yozing. Callback manzili `NEXT_PUBLIC_SITE_URL` dan olinadi —
+   Vercel'da production domeni bo'lishi shart. Preview (`*.vercel.app`) manzillarida Google kirishi ishlamaydi.
+
+| Yo'l | Nima |
+|---|---|
+| `/api/auth/google?lang&next[&link=1]` | `state` + PKCE cookie (`g_oauth`, 10 daqiqa) → Google'ga yo'naltirish |
+| `/api/auth/google/callback` | state tekshiruvi, `code` → `id_token` (iss/aud/exp), user topish/yaratish yoki ulash, sessiya |
+
+**Hisoblar**: `users.google_sub` (unique) va `users.email`. Email bo'yicha avtomatik birlashtirilmaydi.
+Kirgan foydalanuvchi `/uz/kirish?link=1` sahifasida ikkinchi usulni ulaydi (Telegram vidjeti kirgan holda bosilsa —
+`telegram_id` joriy hisobga yoziladi). Usul boshqa hisobda band bo'lsa — `error=google_taken` / `telegram_taken`.
+Xabarnomalar faqat Telegram orqali keladi, shuning uchun Telegram'siz hisoblarga buyurtmalar va kabinet sahifasida eslatma chiqadi.
+
 ### Telegram bot
 
 Bot — `POST /api/telegram` (webhook, `TELEGRAM_WEBHOOK_SECRET` bilan himoyalangan). Deploy'dan keyin bir marta:
@@ -90,7 +112,7 @@ SEO 100, Best practices 100. Accessibility 96–97: oq matn + `#F97316` tugmalar
 | `/uz`, `/ru` | Mashina tanlash → mos qismlar, kategoriya filtri (`?mod=…&cat=…`) |
 | `/uz/qism/[id]` | Qism: mashinangizga mosmi, sotuvchilar takliflari (TOP birinchi), analoglar, mos mashinalar |
 | `/uz/qidiruv?q=…` | Imlo xatolariga chidamli qidiruv (`pg_trgm` + sinonimlar: "kalodka" → kolodka); mashinangizga moslari birinchi |
-| `/uz/kirish` | Telegram orqali kirish (lokalda — demo kirish) |
+| `/uz/kirish` | Telegram yoki Google orqali kirish (lokalda — demo kirish); `?link=1` — kirish usullarini ulash |
 | `/uz/savat` | Savat (sotuvchilar bo'yicha) va rasmiylashtirish: telefon, olib ketish / yetkazish, to'lov usuli |
 | `/uz/tolov/[id]` | TEST to'lov (Click/Payme o'rniga) |
 | `/uz/buyurtmalar` | Buyurtmalar, sotuvchilarga bo'lingan tarkib, status tarixi, bekor qilish |

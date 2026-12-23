@@ -22,6 +22,13 @@
       "when": 1796111773294,
       "tag": "0002_login_tokens",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798035804992,
+      "tag": "0003_google_login",
+      "breakpoints": true
     }
   ]
 }

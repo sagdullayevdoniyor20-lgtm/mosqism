@@ -41,7 +41,19 @@ async function OrdersView({ lang, t }: { lang: Locale; t: Dictionary }) {
           <p className="mt-1 text-sm text-muted-foreground">
             {user.name}
             {user.phone && ` · ${user.phone}`}
+            {" · "}
+            <Link href={`/${lang}/kirish?link=1`} className="font-medium text-primary hover:underline">
+              {t.auth.manage}
+            </Link>
           </p>
+          {!user.telegramId && (
+            <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+              {t.auth.telegramHint}{" "}
+              <Link href={`/${lang}/kirish?link=1`} className="font-semibold underline">
+                {t.auth.manage}
+              </Link>
+            </p>
+          )}
         </div>
         <form action={logout}>
           <input type="hidden" name="lang" value={lang} />
